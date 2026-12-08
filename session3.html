@@ -121,10 +121,15 @@ textarea:focus,input:focus{outline:none;border-color:var(--pur)}
 .slot{border-radius:10px;padding:3px 12px;color:#fff;white-space:nowrap}
 .u{background:#6E2FA3}.n{background:#C22D4B}.i{background:#2A1840}
 :root[data-theme=dark] .i{background:#4A3A60}
-.frm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px;font-weight:700;font-size:clamp(16px,2.2vw,19px);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.frm{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;margin:0 0 8px;font-weight:700;font-size:15px;background:var(--lil);border-radius:12px;padding:8px 10px}
+.frm.h{background:var(--sky)}
+.fbox{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.fbox h3{color:var(--pur);font-size:20px;margin:0 0 4px}
 .frm .n0{flex:none;width:28px;height:28px;border-radius:50%;background:var(--lil);color:var(--pur);display:grid;place-items:center;font-size:14px}
 .frm .t{white-space:nowrap}
-.frm input{flex:1 1 9em;font:inherit;font-weight:700;color:#fff;border:0;border-radius:10px;padding:6px 12px;min-height:40px}
+.frm input{flex:1 1 0;width:0;font:inherit;font-weight:700;color:#fff;border:0;border-radius:8px;padding:4px 8px;min-height:34px}
+.frm input.u{flex:.8 1 0}
+@media(max-width:600px){.frm{flex-wrap:wrap}.frm input{flex:1 1 7em;width:auto}}
 .frm input::placeholder{color:rgba(255,255,255,.75)}
 .frm input:focus{outline:3px solid var(--yel);outline-offset:1px}
 .frm input.u{background:#6E2FA3}.frm input.n{background:#C22D4B}.frm input.i{background:#2A1840}
@@ -141,19 +146,7 @@ summary{cursor:pointer;font-weight:700;color:var(--pur);padding:12px 0;min-heigh
 @media(max-width:600px){.needs{grid-template-columns:minmax(0,1fr)}}
 .bank span{background:var(--card);border-radius:999px;padding:4px 12px;font-weight:600;font-size:15px}
 </style>
-<section class="card" aria-labelledby="f-t">
-  <h2 id="f-t">שתי נוסחאות לדרך</h2>
-  <p class="hint" style="margin-top:0">כותבים ישר בתוך התיבות הצבעוניות. נשמר בדפדפן.</p>
-  <p class="fl">User statement</p>
-  <div id="us"></div>
-  <button class="add" type="button" data-f="us">+ עוד User statement</button>
-  <p class="fl" style="margin-top:18px">HMW</p>
-  <div id="hmw"></div>
-  <button class="add" type="button" data-f="hmw">+ עוד HMW</button>
-  <div class="row" style="margin-top:16px"><span class="tip">אפשר להעתיק את כל מה שכתבתם ולהדביק בצ׳אט או בפרומפט של תרגיל בצוותים.</span><button class="copy" type="button" id="copyf">העתקת כל הנוסחאות</button></div>
-  <details><summary>בנק צרכים</summary><div class="needs" id="needs"></div></details>
-  <details><summary>בנק פעלים</summary><div class="bank" id="verbs"></div></details>
-</section>
+
 
 <style>
 .step .head{display:flex;gap:14px;align-items:flex-start}
@@ -239,36 +232,23 @@ ex:`<details><summary>לדוגמה: גל הסטודנט ואתגר החניה</s
 tip:"מקיפים בעיגול את הדבר שהכי לא ציפיתם לו: זה זרע התובנה.",
 p:`את/ה שותף/ה לחשיבה בתהליך Design Thinking. אנחנו צוות סטודנטים בטכניון שעובד על אתגר {אתגר} עם המרכז לקיימות. צפינו ב: {קבוצה}. אלה הרשימות שלנו מהתצפית: {רשימות}.
 אל תציע/י פתרונות בשום שלב.
-בנינו 3 פרסונות:
-פרסונה 1: שם [שם], גיל [גיל], תפקיד [תפקיד], מגיע/ה מ[מאיפה], משפט שחוזר על עצמו: [משפט שחוזר על עצמו]
-עושה: [מה ראיתם אותו/ה עושה]
-אומר/ת: [מה שמעתם, או מה הייתם מנחשים]
-מתסכל: [מה תוקע אותו/ה]
-חשוב לו/ה: [מה באמת משנה לו/ה]
-פרסונה 2: שם [שם], גיל [גיל], תפקיד [תפקיד], מגיע/ה מ[מאיפה], משפט שחוזר על עצמו: [משפט שחוזר על עצמו]
-עושה: [מה ראיתם אותו/ה עושה]
-אומר/ת: [מה שמעתם, או מה הייתם מנחשים]
-מתסכל: [מה תוקע אותו/ה]
-חשוב לו/ה: [מה באמת משנה לו/ה]
-פרסונה 3: שם [שם], גיל [גיל], תפקיד [תפקיד], מגיע/ה מ[מאיפה], משפט שחוזר על עצמו: [משפט שחוזר על עצמו]
-עושה: [מה ראיתם אותו/ה עושה]
-אומר/ת: [מה שמעתם, או מה הייתם מנחשים]
-מתסכל: [מה תוקע אותו/ה]
-חשוב לו/ה: [מה באמת משנה לו/ה]
-1. עזור/עזרי לנו לבדוק אילו קבוצות משתמשים מופיעות בתצפית, והאם הפרסונות מייצגות אותן.
+בנינו פרסונות:
+{פרסונות}1. עזור/עזרי לנו לבדוק אילו קבוצות משתמשים מופיעות בתצפית, והאם הפרסונות מייצגות אותן.
 2. לכל פרסונה, שאל/י אותנו שאלה אחת בכל פעם שתהפוך אותה ליותר אנושית וספציפית. מה שלא ראינו בתצפית סמן/י בסימן שאלה.
 3. בסוף, לכל פרסונה: מה הדבר שהכי מפתיע בה? וענה/עני בכנות: 'האם אני מרגיש/ה שאני מכיר/ה אותה?' אם לא, איזה פרט אנושי אחד חסר.`},
-{t:"User statement · כלי 1",m:"18:00–18:45",y:"כל אחד כותב תובנה בולטת אחת על המשתמש/ת. אחר כך, בזוגות או בצוות, שואלים את שלוש השאלות המתקלפות וכותבים על פתקיות.",a:"בודק שלא נפלתם ל״משפט פתרון״, ומחזיר לצורך אמיתי.",o:"User statement לכל פרסונה.",
+{t:"User statement · כלי 1",m:"18:00–18:45",formulas:true,y:"כל אחד כותב תובנה בולטת אחת על המשתמש/ת. אחר כך, בזוגות או בצוות, שואלים את שלוש השאלות המתקלפות וכותבים על פתקיות.",a:"בודק שלא נפלתם ל״משפט פתרון״, ומחזיר לצורך אמיתי.",o:"User statement ו־HMW לכל פרסונה.",
 ex:`<ul class="list"><li><b>מה בעצם מציק פה?</b> עוזר להפריד סימפטום מבעיה.</li><li><b>למה זה חשוב לו/לה?</b> עוזר לחדד את הצורך העמוק.</li><li><b>מה הוא/היא היו רוצים להרגיש אחרת?</b> ממקם את הבעיה בעולם רגשי-אנושי, לא רק תפקודי.</li></ul><p class="hint">לדוגמה: "סטודנטית שנה א' מתביישת לשאול איפה הבניין." · "סטודנט מרגיש שהקורסים בזום מנתקים אותו מהחוויה בקמפוס."</p>`,
-note:"האם הסטייטמנטס ברורים ומעוררים אמפתיה?",tip:"נוסחה: ל(משתמשים) יש צורך ב___ כדי ש/ל___",
+note:"האם הסטייטמנטס ברורים ומעוררים אמפתיה?",tip:"המשפטים מהנוסחאות נכנסים לפרומפט לבד, בירוק.",
 p:`זו התובנה הבולטת שכתבנו על המשתמש/ת: [התובנה שלכם].
 אלה התשובות שלנו לשלוש השאלות:
 מה בעצם מציק פה? [התשובה שלכם]
 למה זה חשוב לו/לה? [התשובה שלכם]
 מה הוא/היא היו רוצים להרגיש אחרת? [התשובה שלכם]
+אלה המשפטים שניסחנו:
+{נוסחאות}
 1. בדוק/י אם נפלנו ל'משפט פתרון' (כמו 'היא צריכה אפליקציה'). אם כן, החזר/י אותנו לצורך אמיתי מתוך בנק הצרכים: ביטחון, שקט, חופש, קבלה, קרבה, שלמות עצמית, התפתחות, הגשמה, חגיגת החיים.
-2. עזור/עזרי לנו לנסח User statement לפי הנוסחה: ל(משתמשים) יש צורך ב___ כדי ש/ל___. הצע/י 3 ניסוחים.
-3. שאל/י אותנו: האם המשפט ברור ומעורר אמפתיה?
+2. עזור/עזרי לנו לחדד כל User statement לפי הנוסחה: למשתמשים יש צורך ב___ כדי ש___, וכל שאלת HMW לפי הנוסחה: איך נוכל [פועל] ל[משתמש] כך\כדי ש[השינוי הרצוי]?
+3. שאל/י אותנו: האם המשפטים ברורים ומעוררים אמפתיה?
 בלי פתרונות.`},
 {t:"5 Whys · כלי 2",m:"18:00–18:45",y:"שואלים ״למה זה בעיה?״ חמש פעמים, ומקלידים את התשובות בשדות הצהובים.",a:"בודק אם הגעתם לצורך אמיתי, ומנסח איתכם HMW על הסולם.",o:"שאלה בגודל הנכון.",
 ex:`<details><summary>המעלית איטית</summary><div class="chain"><span>למה המעלית איטית?</span><i>למה זה בעיה?</i><span>כי אנשים מחכים?</span><i>למה זה בעיה?</i><span>כי אין להם סבלנות</span></div></details><details><summary>הסולם</summary><div class="lad"><div><b>רחב מדי</b>איך נוכל לשפר את חיי הסטודנטים?</div><i>↑ למה? כי רוצים שיצליחו בלימודים</i><div class="ok"><b>בדיוק</b>איך נוכל לעזור לסטודנטים למצוא מקום שבו הם מצליחים להתרכז לאורך זמן?</div><i>↑ למה? כי הם יושבים שם שעות, וזה המקום היחיד שבו הם מצליחים להתרכז</i><div><b>צר מדי · פתרון</b>איך נוכל להוסיף עוד שקעים בספרייה?</div></div></details>`,
@@ -303,9 +283,26 @@ HMW: [איך נוכל...?]
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store = {get(k){try{return localStorage.getItem(k)||''}catch(e){return ''}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const F = {
+  us:{key:'bt-us3',n:3,parts:[['u','למשתמשים'],['t','יש צורך ב'],['n',''],['t','כדי ש'],['i','']]},
+  hmw:{key:'bt-hmw1',n:1,parts:[['t','איך נוכל'],['n','פועל'],['t','ל'],['u','משתמש'],['t','כך\\כדי ש'],['i','השינוי הרצוי'],['t','?']]}
+};
+function loadF(k){let v=[];try{v=JSON.parse(store.get(F[k].key)||'[]')}catch(e){}while(v.length<F[k].n)v.push([]);return v}
+function drawF(k){
+  const rows=loadF(k), f=F[k];
+  $('#'+k).innerHTML=rows.map((r,ri)=>{let x=0;return `<div class="frm${k==='hmw'?' h':''}">${f.parts.map(([c,l])=>c==='t'?`<span class="t">${l}</span>`:`<input class="${c}" type="text" placeholder="${l}" aria-label="${l||(c==='n'?'הצורך':'התוצאה')}, שורה ${ri+1}" data-f="${k}" data-r="${ri}" data-x="${x}" value="${esc(r[x++]||'')}">`).join('')}</div>`}).join('');
+}
+function saveF(k){
+  const rows=[];document.querySelectorAll(`#${k} input`).forEach(inp=>{const r=+inp.dataset.r;(rows[r]=rows[r]||[])[+inp.dataset.x]=inp.value});
+  store.set(F[k].key,JSON.stringify(rows));
+}
+function formulasText(){
+  const out=[];
+  ['us','hmw'].forEach(k=>{loadF(k).forEach(r=>{if(!r.some(v=>v&&v.trim()))return;let x=0;{let o='';F[k].parts.forEach(([c,l])=>{const v=c==='t'?l:((r[x++]||'').trim()||'___');const prev=o.split(' ').pop();o+=(o&&!(prev.length===1&&c!=='t')&&v!=='?'?' ':'')+v});out.push(o)}})});
+  return out.join('\n');
+}
 
-$('#needs').innerHTML = NEEDS.map(([h,w])=>`<div class="need"><b>${h}</b>${w}</div>`).join('');
-$('#verbs').innerHTML = VERBS.map(n=>`<span>${n}</span>`).join('');
+
 const TPL = `<div class="tpl"><p class="top">שם · גיל · תפקיד · מאיפה מגיע/ה · משפט שחוזר על עצמו בלי קשר לאתגר</p><div><b>עושה (פעולות)</b>מה ראיתם אותו/ה עושה בתצפית</div><div><b>אומר/ת (מילים\\משפטים)</b>מה שמעתם, או מה הייתם מנחשים</div><div><b>מתסכל</b>מה תוקע אותו/ה</div><div><b>חשוב לו/ה</b>מה באמת משנה לו/ה לדעתכם.ן</div></div><p class="hint">יום בחיים: מילה או שתיים בכל רבע. לא יותר. מבחן ההיכרות: ״מכירים.ות את דנה??״ כן: הפרסונה עובדת. לא: חסר בה משהו אנושי, מוסיפים פרט אחד.</p>`;
 $('#steps').innerHTML = S.map((s,i)=>`
 <section class="card step" id="s${i+1}">
@@ -313,19 +310,29 @@ $('#steps').innerHTML = S.map((s,i)=>`
   ${s.qs?`<div class="qs">${s.qs.map(q=>`<p>${q}</p>`).join('')}</div>`:''}
   ${s.y?`<div class="trio"><div><b>אתם</b>${s.y}</div><div><b>ה־AI</b>${s.a}</div><div><b>יוצאים עם</b>${s.o}</div></div>`:''}
   ${s.tpl?TPL:''}${s.ex||''}
+  ${s.formulas?`<div class="fbox"><h3>שתי נוסחאות לדרך</h3><p class="hint" style="margin:0 0 10px">כותבים ישר בתוך התיבות הצבעוניות.</p><p class="fl">User statement</p><div id="us"></div><button class="add" type="button" data-f="us">+ עוד User statement</button><p class="fl" style="margin-top:14px">HMW · איך נוכל</p><div id="hmw"></div><button class="add" type="button" data-f="hmw">+ HMW לפרסונה נוספת</button><details><summary>בנק צרכים</summary><div class="needs" id="needs"></div></details><details><summary>בנק פעלים</summary><div class="bank" id="verbs"></div></details></div>`:''}
   ${s.note?`<p class="note">${s.note}</p>`:''}
   ${s.checks?`<div class="checks">${SIGNS.map((x,j)=>`<label><input type="checkbox" data-k="${j}">${x}</label>`).join('')}</div><p class="score" id="score"></p>`:''}
   ${s.p?`<p class="typehint">מקלידים בתוך השדות הצהובים, ואז מעתיקים</p><div class="prompt" id="p${i}"></div>
+  ${i===0?`<button class="add" type="button" id="addp" style="margin-bottom:12px">+ עוד פרסונה</button>`:''}
   <div class="row"><span class="tip">${s.tip}</span><button class="copy" type="button" data-i="${i}">העתקת הפרומפט</button></div>`:''}
 </section>`).join('');
 
 const grp = $('#grp'), obs = $('#obs');
 let chal = store.get('bt-chal');
 grp.value = store.get('bt-grp'); obs.value = store.get('bt-obs');
+const PERSONA = n => `פרסונה ${n}: שם [שם], גיל [גיל], תפקיד [תפקיד], מגיע/ה מ[מאיפה], משפט שחוזר על עצמו: [משפט שחוזר על עצמו]
+עושה: [מה ראיתם אותו/ה עושה]
+אומר/ת: [מה שמעתם, או מה הייתם מנחשים]
+מתסכל: [מה תוקע אותו/ה]
+חשוב לו/ה: [מה באמת משנה לו/ה]
+`;
+const pc = () => Math.min(6, Math.max(1, +store.get('bt-pc') || 1));
 const fill = (v, ph) => v.trim() ? '\u0001'+v.trim()+'\u0002' : '\u0003'+ph+'\u0004';
 function text(i){
   let t = S[i].p;
-  if(i===0) t = t.replace('{אתגר}', fill(chal,'האתגר, למעלה')).replace('{קבוצה}', fill(grp.value,'הקבוצה, למעלה')).replace('{רשימות}', fill(obs.value,'רשימות התצפית, למעלה'));
+  if(i===0) t = t.replace('{פרסונות}', Array.from({length:pc()},(_,n)=>PERSONA(n+1)).join('')).replace('{אתגר}', fill(chal,'האתגר, למעלה')).replace('{קבוצה}', fill(grp.value,'הקבוצה, למעלה')).replace('{רשימות}', fill(obs.value,'רשימות התצפית, למעלה'));
+  if(i===1){const f=formulasText();t=t.replace('{נוסחאות}', f? '\u0001'+f+'\u0002' : '\u0003כותבים בנוסחאות למעלה\u0004')}
   return t;
 }
 const fkey = (i,j) => 'bt-f-'+i+'-'+j;
@@ -345,6 +352,11 @@ function copyText(i){
 }
 document.addEventListener('input',e=>{const f=e.target.closest&&e.target.closest('.fill');if(f){if(!f.textContent.trim())f.innerHTML='';store.set(f.dataset.k,f.innerText.replace(/\n+$/,''))}});
 document.addEventListener('paste',e=>{const f=e.target.closest&&e.target.closest('.fill');if(!f)return;e.preventDefault();const t=(e.clipboardData||window.clipboardData).getData('text');document.execCommand('insertText',false,t)});
+$('#needs').innerHTML = NEEDS.map(([h,w])=>`<div class="need"><b>${h}</b>${w}</div>`).join('');
+$('#verbs').innerHTML = VERBS.map(n=>`<span>${n}</span>`).join('');
+['us','hmw'].forEach(drawF);
+document.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('.frm input'))saveF(e.target.dataset.f);render(1)});
+document.querySelectorAll('.add[data-f]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.f;saveF(k);const v=loadF(k);v.push([]);store.set(F[k].key,JSON.stringify(v));drawF(k);render(1);const ins=$('#'+k).querySelectorAll('.frm:last-child input');if(ins[0])ins[0].focus()}));
 S.forEach((_,i)=>render(i));
 document.querySelectorAll('.chal button').forEach(b=>{
   b.setAttribute('aria-pressed', String(b.dataset.c===chal));
@@ -362,35 +374,15 @@ function score(){
 }
 boxes.forEach((x,j)=>{x.checked=!!saved[j];x.addEventListener('change',score)}); score();
 
-const F = {
-  us:{key:'bt-us',parts:[['t','ל'],['u','(משתמשים)'],['t','יש צורך ב'],['n','צורך, בפועל'],['t','כדי ש/ל'],['i','…']]},
-  hmw:{key:'bt-hmw',parts:[['t','איך נוכל'],['n','פועל'],['t','ל'],['u','משתמש'],['t','כך ש'],['i','השינוי הרצוי'],['t','?']]}
-};
-function loadF(k){let v=[];try{v=JSON.parse(store.get(F[k].key)||'[]')}catch(e){}while(v.length<4)v.push([]);return v}
-function drawF(k){
-  const rows=loadF(k), f=F[k];
-  $('#'+k).innerHTML=rows.map((r,ri)=>{let x=0;return `<div class="frm"><span class="n0">${ri+1}</span>${f.parts.map(([c,l])=>c==='t'?`<span class="t">${l}</span>`:`<input class="${c}" type="text" placeholder="${l}" aria-label="${l}, שורה ${ri+1}" data-f="${k}" data-r="${ri}" data-x="${x}" value="${esc(r[x++]||'')}">`).join('')}</div>`}).join('');
-}
-function saveF(k){
-  const rows=[];document.querySelectorAll(`#${k} input`).forEach(inp=>{const r=+inp.dataset.r;(rows[r]=rows[r]||[])[+inp.dataset.x]=inp.value});
-  store.set(F[k].key,JSON.stringify(rows));
-}
-function formulasText(){
-  const out=[];
-  ['us','hmw'].forEach(k=>{loadF(k).forEach(r=>{if(!r.some(v=>v&&v.trim()))return;let x=0;out.push(F[k].parts.map(([c,l])=>c==='t'?l:(r[x++]||'').trim()||'___').join(' ').replace(' ?','?'))})});
-  return out.length?out.join('\n'):'עוד לא כתבנו נוסחאות.';
-}
-['us','hmw'].forEach(drawF);
-document.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('.frm input'))saveF(e.target.dataset.f)});
-document.querySelectorAll('.add').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.f;saveF(k);const v=loadF(k);v.push([]);store.set(F[k].key,JSON.stringify(v));drawF(k);const ins=$('#'+k).querySelectorAll('.frm:last-child input');if(ins[0])ins[0].focus()}));
+$('#addp').addEventListener('click',()=>{store.set('bt-pc',String(pc()+1));render(0);const fs=$('#p0').querySelectorAll('.fill');const tgt=[...fs].slice(-9)[0];if(tgt)tgt.focus()});
 const toast = $('#toast'); let tt;
 function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1800)}
 function fallback(t){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}
 document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
-  const t = b.id==='copyf' ? formulasText() : copyText(+b.dataset.i);
+  const t = copyText(+b.dataset.i);
   let ok=false; try{await navigator.clipboard.writeText(t);ok=true}catch(e){ok=fallback(t)}
   if(ok){b.classList.add('done');b.textContent='הועתק ✓';say('הועתק. עכשיו מדביקים בצ׳אט');setTimeout(()=>{b.classList.remove('done');b.textContent='העתקת הפרומפט'},2200)}
-  else if(b.id==='copyf'){say('ההעתקה נכשלה. נסו שוב')}else{const r=document.createRange();r.selectNodeContents($('#p'+b.dataset.i));const s=getSelection();s.removeAllRanges();s.addRange(r);say('הטקסט סומן. העתיקו ידנית')}
+  else{const r=document.createRange();r.selectNodeContents($('#p'+b.dataset.i));const s=getSelection();s.removeAllRanges();s.addRange(r);say('הטקסט סומן. העתיקו ידנית')}
 }));
 }
 </script>
