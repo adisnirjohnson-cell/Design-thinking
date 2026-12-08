@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ספרינט בעיה טובה</title>
-<meta name="claude:search" content="דף מפגש לסדנת Design Thinking בעברית: הצוותים בוחרים אתגר, מדביקים את רשימות התצפית ועוברים תחנות: פרסונה, User statement, למה X5 ותרגיל בצוותים, עם פרומפטים מוכנים להעתקה לצ'אט עם AI. סגול ולילך, שביל של עדשות חופפות, כרטיסי תחנות עם כפתורי העתקה. דף פרומפטים, דף נחיתה לסדנה, מדריך עבודה בצוותים.">
+<meta name="claude:search" content="דף מפגש לסדנת Design Thinking בעברית: הצוותים בוחרים אתגר, מדביקים את רשימות התצפית ועוברים תחנות: פרסונה, User statement, 5 Whys ותרגיל בצוותים, עם פרומפטים מוכנים להעתקה לצ'אט עם AI. סגול ולילך, שביל של עדשות חופפות, כרטיסי תחנות עם כפתורי העתקה. דף פרומפטים, דף נחיתה לסדנה, מדריך עבודה בצוותים.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -69,7 +69,7 @@ h1{font-weight:800;font-size:clamp(38px,7vw,58px);color:var(--pur);margin:22px 0
   <nav class="stations" aria-label="תחנות">
     <a href="#s1">פרסונה<small>18:00</small></a>
     <a href="#s2">User statement<small>כלי 1</small></a>
-    <a href="#s3">למה? X5<small>כלי 2</small></a>
+    <a href="#s3">5 Whys<small>כלי 2</small></a>
     <a href="#s4">תרגיל בצוותים<small>19:00</small></a>
   </nav>
 </header>
@@ -121,6 +121,16 @@ textarea:focus,input:focus{outline:none;border-color:var(--pur)}
 .slot{border-radius:10px;padding:3px 12px;color:#fff;white-space:nowrap}
 .u{background:#6E2FA3}.n{background:#C22D4B}.i{background:#2A1840}
 :root[data-theme=dark] .i{background:#4A3A60}
+.frm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px;font-weight:700;font-size:clamp(16px,2.2vw,19px);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.frm .n0{flex:none;width:28px;height:28px;border-radius:50%;background:var(--lil);color:var(--pur);display:grid;place-items:center;font-size:14px}
+.frm .t{white-space:nowrap}
+.frm input{flex:1 1 9em;font:inherit;font-weight:700;color:#fff;border:0;border-radius:10px;padding:6px 12px;min-height:40px}
+.frm input::placeholder{color:rgba(255,255,255,.75)}
+.frm input:focus{outline:3px solid var(--yel);outline-offset:1px}
+.frm input.u{background:#6E2FA3}.frm input.n{background:#C22D4B}.frm input.i{background:#2A1840}
+:root[data-theme=dark] .frm input.i{background:#4A3A60}
+.add{font:inherit;font-weight:700;color:var(--pur);background:transparent;border:2px dashed var(--line);border-radius:12px;padding:8px 16px;min-height:44px;cursor:pointer}
+.add:focus-visible{outline:3px solid var(--cor);outline-offset:2px}
 .fl{font-size:14px;font-weight:700;color:var(--soft);margin-top:6px}
 details{background:var(--sky);border-radius:14px;padding:0 14px;margin-top:10px}
 summary{cursor:pointer;font-weight:700;color:var(--pur);padding:12px 0;min-height:44px}
@@ -133,10 +143,14 @@ summary{cursor:pointer;font-weight:700;color:var(--pur);padding:12px 0;min-heigh
 </style>
 <section class="card" aria-labelledby="f-t">
   <h2 id="f-t">שתי נוסחאות לדרך</h2>
+  <p class="hint" style="margin-top:0">כותבים ישר בתוך התיבות הצבעוניות. נשמר בדפדפן.</p>
   <p class="fl">User statement</p>
-  <div class="formula"><span class="t">ל</span><span class="slot u">(משתמשים)</span><span class="t">יש צורך ב</span><span class="slot n">________</span><span class="t">כדי ש/ל</span><span class="slot i">________</span></div>
-  <p class="fl">HMW</p>
-  <div class="formula"><span class="t">איך נוכל</span><span class="slot n">פועל</span><span class="t">ל</span><span class="slot u">משתמש</span><span class="t">כך ש</span><span class="slot i">השינוי הרצוי</span><span class="t">?</span></div>
+  <div id="us"></div>
+  <button class="add" type="button" data-f="us">+ עוד User statement</button>
+  <p class="fl" style="margin-top:18px">HMW</p>
+  <div id="hmw"></div>
+  <button class="add" type="button" data-f="hmw">+ עוד HMW</button>
+  <div class="row" style="margin-top:16px"><span class="tip">אפשר להעתיק את כל מה שכתבתם ולהדביק בצ׳אט או בפרומפט של תרגיל בצוותים.</span><button class="copy" type="button" id="copyf">העתקת כל הנוסחאות</button></div>
   <details><summary>בנק צרכים</summary><div class="needs" id="needs"></div></details>
   <details><summary>בנק פעלים</summary><div class="bank" id="verbs"></div></details>
 </section>
@@ -155,6 +169,11 @@ summary{cursor:pointer;font-weight:700;color:var(--pur);padding:12px 0;min-heigh
 .prompt{background:var(--lil);border-radius:14px;padding:16px;margin:14px 0 12px;white-space:pre-wrap;font-size:16px;line-height:1.65;border:1px solid var(--line)}
 .prompt mark{background:var(--yel);color:inherit;border-radius:4px;padding:0 3px}
 .prompt mark.f{background:var(--grn)}
+.prompt mark.up{background:var(--yel);opacity:.75}
+.fill{background:var(--yel);border-radius:4px;padding:1px 6px;border-bottom:2px dashed #C9A514;outline:none;cursor:text}
+.fill:focus{box-shadow:0 0 0 3px #C9A514}
+.fill:empty::before{content:attr(data-ph);color:var(--soft)}
+.typehint{font-size:14px;font-weight:700;color:var(--cor);margin:14px 0 -6px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .tip{font-size:15px;color:var(--soft);flex:1 1 220px}
 .copy{font:inherit;cursor:pointer;background:var(--cor);color:#fff;border:0;border-radius:12px;font-weight:800;font-size:17px;padding:10px 22px;min-height:46px}
@@ -215,15 +234,30 @@ const NEEDS = [
 const VERBS = ["לעזור","לאפשר","לעודד","להקל","לחבר","לעורר","לשפר","להפוך את…"];
 const SIGNS = ["בעיה לא פתרון","אדם לא קהל","שימוש בצורך כפועל","יש בה משהו מעניין (AHA)","בגודל הנכון","פותחת סל פתרונות"];
 const S = [
-{t:"פרסונה · מפת אמפתיה",m:"18:00",y:"חוזרים לתצפיות: אילו קבוצות זיהיתם? מציירים את התבנית על דף A4, פרסונה לכל קבוצה.",a:"שואל שאלות שהופכות את הפרסונה לבן אדם, ומסמן מה ניחוש.",o:"3 פרסונות שמרגישים שמכירים.",tpl:true,
+{t:"פרסונה · מפת אמפתיה",m:"18:00",y:"חוזרים לתצפיות: אילו קבוצות זיהיתם? בונים פרסונה לכל קבוצה, ומקלידים אותה בשדות הצהובים.",a:"שואל שאלות שהופכות את הפרסונה לבן אדם, ומסמן מה ניחוש.",o:"3 פרסונות שמרגישים שמכירים.",tpl:true,
 ex:`<details><summary>לדוגמה: גל הסטודנט ואתגר החניה</summary><div class="tpl" style="padding-bottom:14px;margin-top:0"><div><b>ראייה ושמיעה</b>פקחים מסתובבים בכל עבר ונותנים דוחות. תלונות של התושבים על העירייה שהיא פוגעת בתושבים.</div><div><b>אומרים ועושים</b>מחפשים להשפיע צדק ולטובה על החברה. דואגים לשכנים ולקהילה שלהם. "אני לא סומך על המערכת. בואו נדאג לעצמנו!"</div><div><b>מרגישים</b>תסכול וחוסר אונים מול הדוחות. "לא סופרים אותי! מחפשים איך להתעשר על חשבוני"</div><div><b>חושבים</b>מעניין מה עושים עם הכסף שאני משלם לארנונה ולדוחות החניה? האם העירייה מבינה שכל שקל שלי הוא קריטי בתקופת החיים הזו בחיי?</div></div></details>`,
 tip:"מקיפים בעיגול את הדבר שהכי לא ציפיתם לו: זה זרע התובנה.",
 p:`את/ה שותף/ה לחשיבה בתהליך Design Thinking. אנחנו צוות סטודנטים בטכניון שעובד על אתגר {אתגר} עם המרכז לקיימות. צפינו ב: {קבוצה}. אלה הרשימות שלנו מהתצפית: {רשימות}.
 אל תציע/י פתרונות בשום שלב.
-1. עזור/עזרי לנו לזהות אילו קבוצות משתמשים מופיעות בתצפית.
-2. בנינו פרסונות על דף. הנה הן: [הדביקו כאן את הפרסונות: שם, גיל, תפקיד, מאיפה, משפט שחוזר על עצמו; עושה, אומר/ת, מתסכל, חשוב לו/ה].
-3. לכל פרסונה, שאל/י אותנו שאלה אחת בכל פעם שתהפוך אותה ליותר אנושית וספציפית. מה שלא ראינו בתצפית סמן/י בסימן שאלה.
-4. בסוף, לכל פרסונה: מה הדבר שהכי מפתיע בה? וענה/עני בכנות: 'האם אני מרגיש/ה שאני מכיר/ה אותה?' אם לא, איזה פרט אנושי אחד חסר.`},
+בנינו 3 פרסונות:
+פרסונה 1: שם [שם], גיל [גיל], תפקיד [תפקיד], מגיע/ה מ[מאיפה], משפט שחוזר על עצמו: [משפט שחוזר על עצמו]
+עושה: [מה ראיתם אותו/ה עושה]
+אומר/ת: [מה שמעתם, או מה הייתם מנחשים]
+מתסכל: [מה תוקע אותו/ה]
+חשוב לו/ה: [מה באמת משנה לו/ה]
+פרסונה 2: שם [שם], גיל [גיל], תפקיד [תפקיד], מגיע/ה מ[מאיפה], משפט שחוזר על עצמו: [משפט שחוזר על עצמו]
+עושה: [מה ראיתם אותו/ה עושה]
+אומר/ת: [מה שמעתם, או מה הייתם מנחשים]
+מתסכל: [מה תוקע אותו/ה]
+חשוב לו/ה: [מה באמת משנה לו/ה]
+פרסונה 3: שם [שם], גיל [גיל], תפקיד [תפקיד], מגיע/ה מ[מאיפה], משפט שחוזר על עצמו: [משפט שחוזר על עצמו]
+עושה: [מה ראיתם אותו/ה עושה]
+אומר/ת: [מה שמעתם, או מה הייתם מנחשים]
+מתסכל: [מה תוקע אותו/ה]
+חשוב לו/ה: [מה באמת משנה לו/ה]
+1. עזור/עזרי לנו לבדוק אילו קבוצות משתמשים מופיעות בתצפית, והאם הפרסונות מייצגות אותן.
+2. לכל פרסונה, שאל/י אותנו שאלה אחת בכל פעם שתהפוך אותה ליותר אנושית וספציפית. מה שלא ראינו בתצפית סמן/י בסימן שאלה.
+3. בסוף, לכל פרסונה: מה הדבר שהכי מפתיע בה? וענה/עני בכנות: 'האם אני מרגיש/ה שאני מכיר/ה אותה?' אם לא, איזה פרט אנושי אחד חסר.`},
 {t:"User statement · כלי 1",m:"18:00–18:45",y:"כל אחד כותב תובנה בולטת אחת על המשתמש/ת. אחר כך, בזוגות או בצוות, שואלים את שלוש השאלות המתקלפות וכותבים על פתקיות.",a:"בודק שלא נפלתם ל״משפט פתרון״, ומחזיר לצורך אמיתי.",o:"User statement לכל פרסונה.",
 ex:`<ul class="list"><li><b>מה בעצם מציק פה?</b> עוזר להפריד סימפטום מבעיה.</li><li><b>למה זה חשוב לו/לה?</b> עוזר לחדד את הצורך העמוק.</li><li><b>מה הוא/היא היו רוצים להרגיש אחרת?</b> ממקם את הבעיה בעולם רגשי-אנושי, לא רק תפקודי.</li></ul><p class="hint">לדוגמה: "סטודנטית שנה א' מתביישת לשאול איפה הבניין." · "סטודנט מרגיש שהקורסים בזום מנתקים אותו מהחוויה בקמפוס."</p>`,
 note:"האם הסטייטמנטס ברורים ומעוררים אמפתיה?",tip:"נוסחה: ל(משתמשים) יש צורך ב___ כדי ש/ל___",
@@ -236,15 +270,30 @@ p:`זו התובנה הבולטת שכתבנו על המשתמש/ת: [התובנ
 2. עזור/עזרי לנו לנסח User statement לפי הנוסחה: ל(משתמשים) יש צורך ב___ כדי ש/ל___. הצע/י 3 ניסוחים.
 3. שאל/י אותנו: האם המשפט ברור ומעורר אמפתיה?
 בלי פתרונות.`},
-{t:"למה? X5 · כלי 2",m:"18:00–18:45",y:"שואלים ״למה?״ שוב ושוב, ואז ממקמים את השאלה על הסולם.",a:"שואל ״למה זה בעיה?״ אחד בכל פעם.",o:"שאלה בגודל הנכון.",
+{t:"5 Whys · כלי 2",m:"18:00–18:45",y:"שואלים ״למה זה בעיה?״ חמש פעמים, ומקלידים את התשובות בשדות הצהובים.",a:"בודק אם הגעתם לצורך אמיתי, ומנסח איתכם HMW על הסולם.",o:"שאלה בגודל הנכון.",
 ex:`<details><summary>המעלית איטית</summary><div class="chain"><span>למה המעלית איטית?</span><i>למה זה בעיה?</i><span>כי אנשים מחכים?</span><i>למה זה בעיה?</i><span>כי אין להם סבלנות</span></div></details><details><summary>הסולם</summary><div class="lad"><div><b>רחב מדי</b>איך נוכל לשפר את חיי הסטודנטים?</div><i>↑ למה? כי רוצים שיצליחו בלימודים</i><div class="ok"><b>בדיוק</b>איך נוכל לעזור לסטודנטים למצוא מקום שבו הם מצליחים להתרכז לאורך זמן?</div><i>↑ למה? כי הם יושבים שם שעות, וזה המקום היחיד שבו הם מצליחים להתרכז</i><div><b>צר מדי · פתרון</b>איך נוכל להוסיף עוד שקעים בספרייה?</div></div></details>`,
 tip:"קוראים את הסולם מלמטה למעלה.",
 p:`זה ה-User statement שלנו: [המשפט שלכם].
-1. שאל/י אותנו 'למה זה בעיה?' חמש פעמים, שאלה אחת בכל פעם, וחכה/י לתשובה.
-2. אחרי התשובה החמישית, נסח/י איתנו שאלת HMW, ומקם/י אותה על הסולם: רחב מדי, בדיוק, או צר מדי (פתרון בתחפושת). אם היא לא ב'בדיוק', הצע/י ניסוח מתוקן.
+שאלנו 'למה זה בעיה?' חמש פעמים, ואלה התשובות שלנו:
+למה 1: [התשובה]
+למה 2: [התשובה]
+למה 3: [התשובה]
+למה 4: [התשובה]
+למה 5: [התשובה]
+1. בדוק/י אם הגענו לצורך אמיתי, או שנעצרנו בסימפטום. אם צריך, שאל/י אותנו 'למה?' נוסף אחד.
+2. נסח/י איתנו שאלת HMW, ומקם/י אותה על הסולם: רחב מדי, בדיוק, או צר מדי (פתרון בתחפושת). אם היא לא ב'בדיוק', הצע/י ניסוח מתוקן.
 בלי פתרונות.`},
 {t:"תרגיל בצוותים",m:"19:00",y:"חוזרים לתצפיות ול-3 הפרסונות, ומנסחים לכל אחת User statement ו-HMW מתוך נקודת המבט שלה/ו.",a:"בודק כל HMW מול 6 הקריטריונים לבעיה טובה.",o:"3 User statements ו-3 שאלות HMW.",checks:true,note:"האם הסטייטמנטס מעוררים אמפתיה?",tip:"השאלה הכי חשובה: האם היא פותחת סל פתרונות?",
-p:`אלה 3 הפרסונות שלנו, ולכל אחת User statement ושאלת HMW: [הדביקו כאן].
+p:`אלה 3 הפרסונות שלנו, ולכל אחת User statement ושאלת HMW:
+פרסונה 1: [שם הפרסונה]
+User statement: [ל... יש צורך ב... כדי ש...]
+HMW: [איך נוכל...?]
+פרסונה 2: [שם הפרסונה]
+User statement: [ל... יש צורך ב... כדי ש...]
+HMW: [איך נוכל...?]
+פרסונה 3: [שם הפרסונה]
+User statement: [ל... יש צורך ב... כדי ש...]
+HMW: [איך נוכל...?]
 1. בדוק/י כל HMW מול 6 הקריטריונים לבעיה טובה: בעיה לא פתרון, אדם לא קהל, שימוש בצורך כפועל, יש בה משהו מעניין (רגע AHA), בגודל הנכון, פותחת סל פתרונות. איפה כל שאלה חלשה?
 2. הצע/י ניסוח מתוקן לכל שאלה, עם הפעלים: לעזור, לאפשר, לעודד, להקל, לחבר, לעורר, לשפר, להפוך את.
 3. רק כבדיקה: האם אפשר לחשוב על 5 כיווני פתרון שונים מאוד לכל שאלה? אם לא, היא צרה מדי.
@@ -266,23 +315,36 @@ $('#steps').innerHTML = S.map((s,i)=>`
   ${s.tpl?TPL:''}${s.ex||''}
   ${s.note?`<p class="note">${s.note}</p>`:''}
   ${s.checks?`<div class="checks">${SIGNS.map((x,j)=>`<label><input type="checkbox" data-k="${j}">${x}</label>`).join('')}</div><p class="score" id="score"></p>`:''}
-  ${s.p?`<div class="prompt" id="p${i}"></div>
+  ${s.p?`<p class="typehint">מקלידים בתוך השדות הצהובים, ואז מעתיקים</p><div class="prompt" id="p${i}"></div>
   <div class="row"><span class="tip">${s.tip}</span><button class="copy" type="button" data-i="${i}">העתקת הפרומפט</button></div>`:''}
 </section>`).join('');
 
 const grp = $('#grp'), obs = $('#obs');
 let chal = store.get('bt-chal');
 grp.value = store.get('bt-grp'); obs.value = store.get('bt-obs');
-const fill = (v, ph) => v.trim() ? '\u0001'+v.trim()+'\u0002' : '['+ph+']';
+const fill = (v, ph) => v.trim() ? '\u0001'+v.trim()+'\u0002' : '\u0003'+ph+'\u0004';
 function text(i){
   let t = S[i].p;
-  if(i===0) t = t.replace('{אתגר}', fill(chal,'האתגר שבחרתם')).replace('{קבוצה}', fill(grp.value,'הקבוצה שצפיתם בה')).replace('{רשימות}', fill(obs.value,'הדביקו כאן את רשימות התצפית'));
+  if(i===0) t = t.replace('{אתגר}', fill(chal,'האתגר, למעלה')).replace('{קבוצה}', fill(grp.value,'הקבוצה, למעלה')).replace('{רשימות}', fill(obs.value,'רשימות התצפית, למעלה'));
   return t;
 }
+const fkey = (i,j) => 'bt-f-'+i+'-'+j;
 function render(i){
   if(!S[i].p) return;
-  $('#p'+i).innerHTML = esc(text(i)).replace(/\u0001([\s\S]*?)\u0002/g,'<mark class="f">$1</mark>').replace(/\[[^\]\n]+\]/g, m=>'<mark>'+m+'</mark>');
+  let j = 0;
+  $('#p'+i).innerHTML = text(i).split(/(\[[^\]\n]+\])/).map(part=>{
+    const m = part.match(/^\[([^\]\n]+)\]$/);
+    if(m){const k=j++;return `<span class="fill" contenteditable="true" role="textbox" spellcheck="false" aria-label="${esc(m[1])}" data-ph="${esc(m[1])}" data-k="${fkey(i,k)}">${esc(store.get(fkey(i,k)))}</span>`}
+    return esc(part).replace(/\u0001([\s\S]*?)\u0002/g,'<mark class="f">$1</mark>').replace(/\u0003([\s\S]*?)\u0004/g,'<mark class="up">[$1]</mark>');
+  }).join('');
 }
+function copyText(i){
+  let j = 0;
+  return text(i).replace(/\[([^\]\n]+)\]/g,(m)=>{const v=store.get(fkey(i,j++)).trim();return v||m})
+    .replace(/[\u0001\u0002]/g,'').replace(/\u0003([\s\S]*?)\u0004/g,'[$1]');
+}
+document.addEventListener('input',e=>{const f=e.target.closest&&e.target.closest('.fill');if(f){if(!f.textContent.trim())f.innerHTML='';store.set(f.dataset.k,f.innerText.replace(/\n+$/,''))}});
+document.addEventListener('paste',e=>{const f=e.target.closest&&e.target.closest('.fill');if(!f)return;e.preventDefault();const t=(e.clipboardData||window.clipboardData).getData('text');document.execCommand('insertText',false,t)});
 S.forEach((_,i)=>render(i));
 document.querySelectorAll('.chal button').forEach(b=>{
   b.setAttribute('aria-pressed', String(b.dataset.c===chal));
@@ -300,14 +362,35 @@ function score(){
 }
 boxes.forEach((x,j)=>{x.checked=!!saved[j];x.addEventListener('change',score)}); score();
 
+const F = {
+  us:{key:'bt-us',parts:[['t','ל'],['u','(משתמשים)'],['t','יש צורך ב'],['n','צורך, בפועל'],['t','כדי ש/ל'],['i','…']]},
+  hmw:{key:'bt-hmw',parts:[['t','איך נוכל'],['n','פועל'],['t','ל'],['u','משתמש'],['t','כך ש'],['i','השינוי הרצוי'],['t','?']]}
+};
+function loadF(k){let v=[];try{v=JSON.parse(store.get(F[k].key)||'[]')}catch(e){}while(v.length<4)v.push([]);return v}
+function drawF(k){
+  const rows=loadF(k), f=F[k];
+  $('#'+k).innerHTML=rows.map((r,ri)=>{let x=0;return `<div class="frm"><span class="n0">${ri+1}</span>${f.parts.map(([c,l])=>c==='t'?`<span class="t">${l}</span>`:`<input class="${c}" type="text" placeholder="${l}" aria-label="${l}, שורה ${ri+1}" data-f="${k}" data-r="${ri}" data-x="${x}" value="${esc(r[x++]||'')}">`).join('')}</div>`}).join('');
+}
+function saveF(k){
+  const rows=[];document.querySelectorAll(`#${k} input`).forEach(inp=>{const r=+inp.dataset.r;(rows[r]=rows[r]||[])[+inp.dataset.x]=inp.value});
+  store.set(F[k].key,JSON.stringify(rows));
+}
+function formulasText(){
+  const out=[];
+  ['us','hmw'].forEach(k=>{loadF(k).forEach(r=>{if(!r.some(v=>v&&v.trim()))return;let x=0;out.push(F[k].parts.map(([c,l])=>c==='t'?l:(r[x++]||'').trim()||'___').join(' ').replace(' ?','?'))})});
+  return out.length?out.join('\n'):'עוד לא כתבנו נוסחאות.';
+}
+['us','hmw'].forEach(drawF);
+document.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('.frm input'))saveF(e.target.dataset.f)});
+document.querySelectorAll('.add').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.f;saveF(k);const v=loadF(k);v.push([]);store.set(F[k].key,JSON.stringify(v));drawF(k);const ins=$('#'+k).querySelectorAll('.frm:last-child input');if(ins[0])ins[0].focus()}));
 const toast = $('#toast'); let tt;
 function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1800)}
 function fallback(t){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}
 document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
-  const t = text(+b.dataset.i).replace(/[\u0001\u0002]/g,'');
+  const t = b.id==='copyf' ? formulasText() : copyText(+b.dataset.i);
   let ok=false; try{await navigator.clipboard.writeText(t);ok=true}catch(e){ok=fallback(t)}
   if(ok){b.classList.add('done');b.textContent='הועתק ✓';say('הועתק. עכשיו מדביקים בצ׳אט');setTimeout(()=>{b.classList.remove('done');b.textContent='העתקת הפרומפט'},2200)}
-  else{const r=document.createRange();r.selectNodeContents($('#p'+b.dataset.i));const s=getSelection();s.removeAllRanges();s.addRange(r);say('הטקסט סומן. העתיקו ידנית')}
+  else if(b.id==='copyf'){say('ההעתקה נכשלה. נסו שוב')}else{const r=document.createRange();r.selectNodeContents($('#p'+b.dataset.i));const s=getSelection();s.removeAllRanges();s.addRange(r);say('הטקסט סומן. העתיקו ידנית')}
 }));
 }
 </script>
