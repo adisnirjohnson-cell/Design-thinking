@@ -110,6 +110,9 @@ h2{font-size:1.9rem;margin:0 0 6px;color:var(--purple);font-weight:800;line-heig
 .aeiou h4{margin:0 0 2px;font-size:1.1rem;color:var(--teal-ink)}
 .aeiou p{margin:0;font-size:1rem;line-height:1.55;max-width:none}
 .exercise p.rec{background:var(--lilac);border-radius:10px;padding:14px 20px;margin:24px 0 0;max-width:none;font-weight:500}
+.exercise a.go{display:inline-block;background:var(--purple);color:var(--bg);text-decoration:none;font-weight:800;border-radius:12px;padding:12px 26px;margin-top:6px}
+.exercise a.go:hover{opacity:.9}
+.exercise a.go:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 footer{margin-top:64px;padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
 footer a{color:var(--purple)}
 @media (max-width:600px){body{font-size:18px}.arrow{width:38px;height:38px}.thumb{flex-basis:84px}.tab{padding:10px 16px}}
@@ -123,7 +126,8 @@ footer a{color:var(--purple)}
 <div class="sub">לכל מפגש: המצגת שליוותה אותו, והתרגיל להמשך הדרך. בוחרים מפגש בלשוניות.</div>
 <div class="tabs" role="tablist" aria-label="מפגשים">
 <button class="tab" role="tab" id="tab-s1" aria-controls="s1" aria-selected="false" data-hash="session1">מפגש 1 · הקשבה</button>
-<button class="tab" role="tab" id="tab-s2" aria-controls="s2" aria-selected="true" data-hash="session2">מפגש 2 · מיפוי האתגר</button>
+<button class="tab" role="tab" id="tab-s2" aria-controls="s2" aria-selected="false" data-hash="session2">מפגש 2 · מיפוי האתגר</button>
+<button class="tab" role="tab" id="tab-s3" aria-controls="s3" aria-selected="true" data-hash="session3">מפגש 3 · ספרינט בעיה טובה</button>
 </div>
 </div></header>
 
@@ -165,7 +169,7 @@ footer a{color:var(--purple)}
 </div>
 
 <!-- ================= מפגש 2 ================= -->
-<div class="panel" id="s2" role="tabpanel" aria-labelledby="tab-s2">
+<div class="panel" id="s2" role="tabpanel" aria-labelledby="tab-s2" hidden>
 <div class="subtabs" role="tablist" aria-label="חלקי מפגש 2">
 <button class="subtab" role="tab" id="sub-slides" aria-controls="s2-slides" aria-selected="true" data-hash="session2">מצגת וסרטון</button>
 <button class="subtab" role="tab" id="sub-exercise" aria-controls="s2-exercise" aria-selected="false" data-hash="session2-exercise">תרגיל לשבוע</button>
@@ -242,6 +246,28 @@ footer a{color:var(--purple)}
 </div>
 </div>
 
+<!-- ================= מפגש 3 ================= -->
+<div class="panel" id="s3" role="tabpanel" aria-labelledby="tab-s3">
+<section>
+<h2>ספרינט בעיה טובה</h2>
+<p class="lead">מ״מה ראיתי״ ל״מה השאלה ששווה לפתור״.</p>
+<div class="exercise">
+<p class="wide">דף העבודה של המפגש: פותחים אותו בנייד או בלפטופ, צ׳אט אחד לכל צוות, ועוברים יחד על התחנות.</p>
+<ul class="steps">
+<li>פרסונה · מפת אמפתיה</li>
+<li>User statement · כלי 1</li>
+<li>למה? X5 · כלי 2</li>
+<li>תרגיל בצוותים</li>
+</ul>
+<p><a class="go" href="session3.html" target="_blank" rel="noopener">לדף העבודה של המפגש ←</a></p>
+<div class="done">
+<h4>עד המפגש הבא</h4>
+<ul><li>בודקים את הבעיה בשטח: שלב הראיונות! 2-3</li></ul>
+</div>
+</div>
+</section>
+</div>
+
 </main>
 
 <footer><div class="wrap">עדי שניר ג'ונסון · פיתוח ארגוני · <a href="mailto:Adisnir7@gmail.com">Adisnir7@gmail.com</a></div></footer>
@@ -287,6 +313,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowLeft')v.step(1);if(e.key==='ArrowRight')v.step(-1)});
 function route(){const h=location.hash.slice(1),sb=subs.find(s=>s.dataset.hash===h);
   if(h==='session1')select(tabs[0],false);
+  else if(h==='session3'||(!sb&&h!=='session2'))select(tabs[2],false);
   else{if(sb)curSub=sb;select(tabs[1],false);selectSub(curSub,false)}
   if(h)window.scrollTo(0,0)}
 route();addEventListener('hashchange',route);
