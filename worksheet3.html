@@ -63,14 +63,15 @@ h1{font-weight:800;font-size:clamp(36px,6.5vw,54px);color:var(--pur);margin:22px
     </svg>
   </div>
   <nav class="stations" aria-label="משימות">
-    <a href="#t1">1 · פרסונה לכל קבוצה<small>משפיעים · מושפעים · סובלים</small></a>
-    <a href="#t2">2 · בודקים את הבעיה בשטח<small>שלב הראיונות · 2–3 ראיונות</small></a>
+    <a href="#t1">1 · פרסונות</a>
+    <a href="#t2">2 · ראיונות</a>
   </nav>
 </header>
 
 <style>
 .card{background:var(--card);border-radius:22px;padding:clamp(18px,3.4vw,30px);margin:18px 0;border:1px solid var(--line)}
 .card>h2{color:var(--pur);font-weight:800;font-size:clamp(24px,3.4vw,32px);margin:0 0 8px}
+.tips{margin:4px 0 0;color:var(--soft)}.tips a{color:var(--pur);font-weight:600}
 .prep{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
 .prep div{background:var(--lil);border-radius:14px;padding:14px}
 .prep b{display:block;color:var(--pur);font-size:17px;line-height:1.25;margin-bottom:4px}
@@ -89,11 +90,7 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--cor);outline-
 <main class="wrap">
 <section class="card" aria-labelledby="prep-t">
   <h2 id="prep-t">לפני שמתחילים</h2>
-  <div class="prep">
-    <div><b>צ׳אט אחד לכל צוות</b><a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>, <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a> או <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a>.</div>
-    <div><b>נשארים באותה שיחה</b>הפרומפט השני נשען על מה שנאמר בראשון.</div>
-    <div><b>עונים בקצרה</b>ו״עוד לא יודעים״ היא תשובה.</div>
-  </div>
+  <p class="tips">צ׳אט אחד לצוות (<a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>, <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a> או <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a>) · נשארים באותה שיחה · עונים בקצרה</p>
   <span class="lbl" id="chal-l">האתגר שלנו</span>
   <div class="chal" role="group" aria-labelledby="chal-l">
     <button type="button" data-c="אנרגיה" aria-pressed="false">אנרגיה</button>
@@ -103,8 +100,8 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--cor);outline-
     <button type="button" data-c="מזון" aria-pressed="false">מזון</button>
   </div>
   <label for="obs">מה ראינו בתצפית (AEIO)</label>
-  <textarea id="obs" placeholder="פעילויות, סביבה, אינטראקציות, חפצים. עובדות, לא פרשנויות."></textarea>
-  <p class="hint">כל מה שכותבים בדף נשמר בדפדפן הזה ונכנס לפרומפטים לבד, בירוק.</p>
+  <textarea id="obs" placeholder="עובדות, לא פרשנויות."></textarea>
+  <p class="hint">הכול נשמר ונכנס לפרומפטים לבד.</p>
 </section>
 
 <style>
@@ -139,18 +136,17 @@ summary{cursor:pointer;font-weight:700;color:var(--pur);padding:12px 0;min-heigh
 <section class="card task" id="t1" aria-labelledby="t1-t">
   <span class="tnum">משימה 1</span>
   <h2 id="t1-t">פרסונה לכל קבוצה</h2>
-  <p class="lead">חוזרים לתצפיות ולציר המשתמשים. לכל אחת משלוש הקבוצות בונים בן אדם אחד ספציפי, עם שם ופנים. מילה או שתיים בכל שדה. מה שלא ראיתם, מסמנים בסימן שאלה.</p>
+  <p class="lead">בן אדם אחד לכל קבוצה. מילה או שתיים בכל שדה, ו־? למה שלא ראיתם.</p>
   <div id="personas"></div>
   <details><summary>לדוגמה: גל הסטודנט ואתגר החניה</summary><div class="ex"><div><b>ראייה ושמיעה</b>פקחים מסתובבים בכל עבר ונותנים דוחות. תלונות של התושבים על העירייה שהיא פוגעת בתושבים.</div><div><b>אומרים ועושים</b>מחפשים להשפיע צדק ולטובה על החברה. דואגים לשכנים ולקהילה שלהם. ״אני לא סומך על המערכת. בואו נדאג לעצמנו!״</div><div><b>מרגישים</b>תסכול וחוסר אונים מול הדוחות. ״לא סופרים אותי! מחפשים איך להתעשר על חשבוני״</div><div><b>חושבים</b>מעניין מה עושים עם הכסף שאני משלם לארנונה ולדוחות החניה? האם העירייה מבינה שכל שקל שלי הוא קריטי בתקופת החיים הזו בחיי?</div></div></details>
-  <p class="sbt">הפרומפט מתמלא מהשדות למעלה</p>
+  <p class="sbt">הפרומפט מתמלא לבד</p>
   <div class="prompt" id="p0"></div>
-  <div class="row"><span class="tip">מבחן ההיכרות: ״מכירים.ות את דנה?״ אם לא, חסר פרט אנושי אחד.</span><button class="copy" type="button" data-i="0">העתקת הפרומפט</button></div>
+  <div class="row"><span class="tip">״מכירים.ות את דנה?״</span><button class="copy" type="button" data-i="0">העתקת הפרומפט</button></div>
 </section>
 
 <style>
-.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
-.rules div{background:var(--sky);border-radius:14px;padding:12px 14px;font-size:15.5px}
-.rules b{display:block;color:var(--pur)}
+.rules{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:12px 0 0}
+.rules li{background:var(--sky);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px;color:var(--pur)}
 .stage{margin-top:18px}
 .stage h3{font-size:19px;color:var(--pur);font-weight:800;margin-bottom:6px}
 .stage h3 span{color:var(--soft);font-weight:600;font-size:15px}
@@ -168,23 +164,16 @@ summary{cursor:pointer;font-weight:700;color:var(--pur);padding:12px 0;min-heigh
 </style>
 <section class="card task" id="t2" aria-labelledby="t2-t">
   <span class="tnum">משימה 2</span>
-  <h2 id="t2-t">בודקים את הבעיה בשטח: שלב הראיונות</h2>
-  <p class="lead">2–3 ראיונות קצרים, רצוי לפחות אחד מכל קבוצה. המטרה היא לא לאשר את מה שאנחנו כבר חושבים, אלא לגלות מה אנחנו עוד לא יודעים.</p>
-  <div class="rules">
-    <div><b>שואלים על מה שקרה, לא על מה שיקרה</b>״ספר/י לי על הפעם האחרונה ש…״ ולא ״האם היית…״.</div>
-    <div><b>שאלות פתוחות בלבד</b>איך, מה, ספר/י לי. כמעט אף פעם לא ״האם״.</div>
-    <div><b>לא מציגים רעיון או פתרון</b>ברגע שמציעים, המרואיין מתחיל לרצות אותנו.</div>
-    <div><b>שקט הוא חבר</b>מחכים שלוש שניות לפני השאלה הבאה. הדברים החשובים מגיעים אחרי השקט.</div>
-    <div><b>מקשיבים ברמה 3–4</b>להקשיב כדי להבין, לא כדי לענות. כמו בתרגיל ההקשבה.</div>
-    <div><b>שניים בראיון</b>אחד שואל, אחד כותב ציטוטים מדויקים ושם לב לשפת גוף ולסתירות.</div>
-  </div>
-  <p class="sbt">חמש שאלות, אחת לכל שלב בראיון. אפשר להוריד סימון או להוסיף משלכם</p>
+  <h2 id="t2-t">ראיונות בשטח</h2>
+  <p class="lead">2–3 ראיונות, רצוי אחד מכל קבוצה. באים לגלות, לא לאשר.</p>
+  <ul class="rules"><li>שואלים על מה שקרה</li><li>רק שאלות פתוחות</li><li>בלי להציע פתרון</li><li>שקט הוא חבר</li></ul>
+  <p class="sbt">שאלה לכל שלב</p>
   <div id="bank"></div>
   <div class="stage"><h3>שאלות משלנו</h3><div id="mine"></div><button class="add" type="button" id="addq">+ עוד שאלה</button></div>
-  <p class="sbt">הפרומפט מתמלא מהפרסונות ומהשאלות שבחרתם</p>
+  <p class="sbt">הפרומפט מתמלא לבד</p>
   <div class="prompt" id="p1"></div>
-  <div class="row"><span class="tip">אפשר גם להעתיק רק את מדריך הראיון ולהדפיס או לשמור בנייד.</span><button class="copy" type="button" data-i="guide" style="background:var(--purbg)">העתקת מדריך הראיון</button><button class="copy" type="button" data-i="1">העתקת הפרומפט</button></div>
-  <div class="debrief"><b>אחרי כל ראיון, 5 דקות בצוות:</b><ul><li>ציטוט אחד שנשאר לנו בראש</li><li>דבר אחד שהפתיע אותנו</li><li>צורך אחד שעלה, מתוך בנק הצרכים</li><li>מה זה משנה בפרסונה שבנינו?</li></ul></div>
+  <div class="row"><button class="copy" type="button" data-i="guide" style="background:var(--purbg)">העתקת השאלות</button><button class="copy" type="button" data-i="1">העתקת הפרומפט</button></div>
+  <div class="debrief"><b>אחרי כל ראיון:</b> ציטוט · הפתעה · צורך</div>
 </section>
 
 <style>
@@ -211,24 +200,24 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const store = {get(k){try{return localStorage.getItem(k)||''}catch(e){return ''}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
 const GROUPS = [
- {n:'הסובלים', d:'מי שחווים את הבעיה ישירות, כל יום.'},
- {n:'המושפעים', d:'מי שהבעיה נוגעת בהם בעקיפין.'},
- {n:'המשפיעים', d:'מי שיכולים לשנות: מקבלי החלטות, מנהלים, נותני שירות.'}
+ {n:'הסובלים', d:'חווים את הבעיה ישירות'},
+ {n:'המושפעים', d:'נוגעת בהם בעקיפין'},
+ {n:'המשפיעים', d:'יכולים לשנות'}
 ];
 const FIELDS = [
- ['grp','איזו קבוצה? (ספציפית)','text','full'],
+ ['grp','איזו קבוצה?','text','full'],
  ['name','שם','text'],['age','גיל','text'],
  ['role','תפקיד','text'],['from','מאיפה מגיע/ה','text'],
  ['line','משפט שחוזר על עצמו','text','full'],
- ['does','עושה (פעולות)','area'],['says','אומר/ת (מילים, משפטים)','area'],
+ ['does','עושה','area'],['says','אומר/ת','area'],
  ['pain','מתסכל','area'],['cares','חשוב לו/ה','area']
 ];
 const QS = [
- ['פתיחה', 'בונים אמון', [['איך נראה אצלך יום רגיל, מהרגע שאת/ה מגיע/ה?','']]],
- ['הסיפור', 'מבקשים מקרה אחד ספציפי', [['ספר/י לי על הפעם האחרונה ש… מה קרה, צעד אחר צעד?','משלימים את המצב שבדקתם בתצפית']]],
- ['העמקה', 'מתחת לפני השטח', [['איך את/ה מסתדר/ת עם זה היום? יש לך ״טריקים״ משלך?','עקיפות ופתרונות מאולתרים הם זהב']]],
- ['רגש וצורך', 'מה באמת חשוב', [['אם היה לך שרביט קסמים, מה היית משנה? ולמה דווקא את זה?','החלק החשוב הוא ה״למה״']]],
- ['סגירה', 'משאירים דלת פתוחה', [['יש משהו שלא שאלתי ושחשוב לך שאדע?','']]]
+ ['פתיחה','',[['איך נראה אצלך יום רגיל?','']]],
+ ['הסיפור','',[['ספר/י לי על הפעם האחרונה ש…','']]],
+ ['העמקה','',[['איך את/ה מסתדר/ת עם זה היום?','']]],
+ ['רגש וצורך','',[['אם היה לך שרביט קסמים, מה היית משנה? למה?','']]],
+ ['סגירה','',[['מה לא שאלתי ושחשוב לך?','']]]
 ];
 const k = (...a) => 'w3-'+a.join('-');
 
@@ -239,7 +228,7 @@ $('#personas').innerHTML = GROUPS.map((g,gi)=>`
 </div>`).join('');
 
 let qi = 0;
-$('#bank').innerHTML = QS.map(([t,sub,qs])=>`<div class="stage"><h3>${t} <span>· ${sub}</span></h3>${qs.map(([q,e])=>`<label class="q"><input type="checkbox" data-q="${qi++}"><span>${q}${e?`<em>${e}</em>`:''}</span></label>`).join('')}</div>`).join('');
+$('#bank').innerHTML = QS.map(([t,sub,qs])=>`<div class="stage"><h3>${t}</h3>${qs.map(([q,e])=>`<label class="q"><input type="checkbox" data-q="${qi++}"><span>${q}${e?`<em>${e}</em>`:''}</span></label>`).join('')}</div>`).join('');
 const ALLQ = QS.flatMap(([,,qs])=>qs.map(x=>x[0]));
 
 function mineList(){let v=[];try{v=JSON.parse(store.get(k('mine'))||'[]')}catch(e){}if(!v.length)v=[''];return v}
@@ -259,13 +248,10 @@ const val = (gi,f) => store.get(k(gi,f)).trim();
 function personaText(gi, short){
   const v = f => val(gi,f) || '?';
   const has = FIELDS.some(([f])=>val(gi,f));
-  if(!has) return `${GROUPS[gi].n}: ${U('ממלאים בכרטיס '+GROUPS[gi].n+' למעלה')}`;
-  if(short) return `${GROUPS[gi].n} (${v('grp')}): ${v('name')}, ${v('role')}. ${G('״'+v('line')+'״')}`;
-  return `${GROUPS[gi].n} (${G(v('grp'))}): ${G(v('name'))}, גיל ${G(v('age'))}, ${G(v('role'))}, מגיע/ה מ${G(v('from'))}. משפט שחוזר על עצמו: ${G(v('line'))}
-עושה: ${G(v('does'))}
-אומר/ת: ${G(v('says'))}
-מתסכל: ${G(v('pain'))}
-חשוב לו/ה: ${G(v('cares'))}`;
+  if(!has) return `${GROUPS[gi].n}: ${U('ממלאים למעלה')}`;
+  if(short) return `${GROUPS[gi].n}: ${G(v('name')+', '+v('role'))}`;
+  return `${GROUPS[gi].n} (${G(v('grp'))}): ${G(v('name'))}, ${G(v('age'))}, ${G(v('role'))}, מ${G(v('from'))}. ״${G(v('line'))}״
+עושה: ${G(v('does'))} | אומר/ת: ${G(v('says'))} | מתסכל: ${G(v('pain'))} | חשוב לו/ה: ${G(v('cares'))}`;
 }
 function chosen(){
   const q = [...document.querySelectorAll('.q input:checked')].map(x=>ALLQ[+x.dataset.q]);
@@ -273,28 +259,23 @@ function chosen(){
   return q.concat(m);
 }
 function text(i){
-  const ch = chal ? G(chal) : U('בוחרים אתגר למעלה');
-  const ob = obs.value.trim() ? G(obs.value) : U('כותבים למעלה מה ראיתם');
-  if(i===0) return `את/ה שותף/ה לחשיבה בתהליך Design Thinking. אנחנו צוות סטודנטים בטכניון שעובד על אתגר ${ch} עם המרכז לקיימות. אלה הרשימות שלנו מהתצפית: ${ob}
-אל תציע/י פתרונות בשום שלב.
-בנינו פרסונה לכל אחת משלוש הקבוצות בציר המשתמשים:
-${[0,1,2].map(g=>personaText(g)).join('\n\n')}
-
-1. לכל פרסונה, שאל/י אותנו שאלה אחת בכל פעם שתהפוך אותה ליותר אנושית וספציפית, וחכה/י לתשובה. מה שלא ראינו בתצפית סמן/י בסימן שאלה.
-2. מנקודת המבט של כל פרסונה: מה הבעיה? נסח/י משפט אחד לכל קבוצה, והצג/י את שלושתם זה לצד זה.
-3. ענה/עני בכנות על כל פרסונה: 'האם אני מרגיש/ה שאני מכיר/ה אותה?' אם לא, איזה פרט אנושי אחד חסר.`;
+  const ch = chal ? G(chal) : U('האתגר');
+  const ob = obs.value.trim() ? G(obs.value) : U('מה ראיתם');
+  if(i===0) return `את/ה שותף/ה לחשיבה ב-Design Thinking. האתגר: ${ch}. מהתצפית: ${ob}
+הפרסונות שלנו:
+${[0,1,2].map(g=>personaText(g)).join('\n')}
+1. שאל/י שאלה אחת בכל פעם כדי לחדד כל פרסונה.
+2. נסח/י לכל קבוצה משפט בעיה אחד מנקודת המבט שלה.
+בלי פתרונות.`;
   const qs = chosen();
-  const ql = qs.length ? G(qs.map((q,n)=>(n+1)+'. '+q).join('\n')) : U('בוחרים שאלות מהבנק למעלה');
-  return `אנחנו מתכוננים ל-2–3 ראיונות קצרים בשטח, כדי לבדוק את הבעיה שזיהינו באתגר ${ch}.
-אלה הפרסונות שלנו:
-${[0,1,2].map(g=>personaText(g,true)).join('\n')}
-אלה השאלות שבחרנו למדריך הראיון:
+  const ql = qs.length ? G(qs.map((q,n)=>(n+1)+'. '+q).join('\n')) : U('השאלות');
+  return `אנחנו מתכוננים ל-2–3 ראיונות באתגר ${ch}.
+הפרסונות: ${[0,1,2].map(g=>personaText(g,true)).join(' · ')}
+השאלות שלנו:
 ${ql}
-1. לכל פרסונה, בנה/י מדריך ראיון של 6–8 שאלות פתוחות, מותאם לעולם שלה. השתמש/י בשאלות שלנו כבסיס.
-2. סמן/י כל שאלה סגורה (כן/לא), מובילה או שמציעה פתרון, ונסח/י אותה מחדש כשאלה פתוחה.
-3. לכל פרסונה, הצע/י שאלת פתיחה אחת בסגנון 'ספר/י לי על הפעם האחרונה ש…'.
-4. תן/י 3 טיפים לשאלות המשך כשהתשובה קצרה מדי.
-אל תציע/י פתרונות, ואל תכניס/י רעיונות שלנו לתוך השאלות.`;
+1. התאם/י לכל פרסונה 5–6 שאלות פתוחות.
+2. תקן/י שאלות סגורות או מובילות.
+בלי פתרונות.`;
 }
 function render(i){
   $('#p'+i).innerHTML = esc(text(i)).replace(/\u0001([\s\S]*?)\u0002/g,'<mark>$1</mark>').replace(/\u0003([\s\S]*?)\u0004/g,'<mark class="up">[$1]</mark>');
@@ -302,7 +283,7 @@ function render(i){
 const plain = t => t.replace(/[\u0001\u0002]/g,'').replace(/\u0003([\s\S]*?)\u0004/g,'[$1]');
 function guide(){
   const qs = chosen();
-  return 'מדריך הראיון שלנו\n' + (qs.length ? qs.map((q,n)=>(n+1)+'. '+q).join('\n') : 'עוד לא בחרנו שאלות.') + '\n\nאחרי הראיון: ציטוט אחד · הפתעה אחת · צורך אחד · מה זה משנה בפרסונה?';
+  return (qs.length ? qs.map((q,n)=>(n+1)+'. '+q).join('\n') : 'עוד לא בחרנו שאלות.') + '\n\nאחרי הראיון: ציטוט · הפתעה · צורך';
 }
 const all = () => {render(0);render(1)};
 all();
