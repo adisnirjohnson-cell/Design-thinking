@@ -178,7 +178,7 @@ summary{cursor:pointer;font-weight:700;color:var(--pur);padding:12px 0;min-heigh
     <div><b>מקשיבים ברמה 3–4</b>להקשיב כדי להבין, לא כדי לענות. כמו בתרגיל ההקשבה.</div>
     <div><b>שניים בראיון</b>אחד שואל, אחד כותב ציטוטים מדויקים ושם לב לשפת גוף ולסתירות.</div>
   </div>
-  <p class="sbt">בוחרים שאלות למדריך הראיון שלכם</p>
+  <p class="sbt">חמש שאלות, אחת לכל שלב בראיון. אפשר להוריד סימון או להוסיף משלכם</p>
   <div id="bank"></div>
   <div class="stage"><h3>שאלות משלנו</h3><div id="mine"></div><button class="add" type="button" id="addq">+ עוד שאלה</button></div>
   <p class="sbt">הפרומפט מתמלא מהפרסונות ומהשאלות שבחרתם</p>
@@ -224,26 +224,11 @@ const FIELDS = [
  ['pain','מתסכל','area'],['cares','חשוב לו/ה','area']
 ];
 const QS = [
- ['פתיחה', 'בונים אמון', [
-  ['ספר/י לי קצת על עצמך ועל היום שלך כאן.',''],
-  ['איך נראה אצלך יום רגיל, מהרגע שאת/ה מגיע/ה?','']]],
- ['הסיפור', 'מבקשים מקרה אחד ספציפי', [
-  ['ספר/י לי על הפעם האחרונה ש… מה קרה, צעד אחר צעד?','משלימים את המצב שבדקתם בתצפית'],
-  ['תוכל/י להראות לי איך את/ה עושה את זה?','צופים, לא רק שואלים'],
-  ['מה קרה רגע לפני? ומה קרה מיד אחרי?','']]],
- ['העמקה', 'מתחת לפני השטח', [
-  ['למה זה היה ככה? ולמה זה חשוב לך?','שואלים ״למה?״ שוב ושוב, בתוך השיחה'],
-  ['מה הכי מתסכל בזה? ומה דווקא קל?',''],
-  ['איך את/ה מסתדר/ת עם זה היום? יש לך ״טריקים״ משלך?','עקיפות ופתרונות מאולתרים הם זהב'],
-  ['ספר/י לי על פעם אחת שזה עבד ממש טוב.','']]],
- ['רגש וצורך', 'מה באמת חשוב', [
-  ['איך הרגשת באותו רגע?',''],
-  ['מה היה גורם לך להרגיש אחרת?',''],
-  ['אם היה לך שרביט קסמים, מה היית משנה? ולמה דווקא את זה?','החלק החשוב הוא ה״למה״'],
-  ['מי עוד מושפע מזה? מה הם היו אומרים?','']]],
- ['סגירה', 'משאירים דלת פתוחה', [
-  ['יש משהו שלא שאלתי ושחשוב לך שאדע?',''],
-  ['עם מי עוד כדאי לנו לדבר?','']]]
+ ['פתיחה', 'בונים אמון', [['איך נראה אצלך יום רגיל, מהרגע שאת/ה מגיע/ה?','']]],
+ ['הסיפור', 'מבקשים מקרה אחד ספציפי', [['ספר/י לי על הפעם האחרונה ש… מה קרה, צעד אחר צעד?','משלימים את המצב שבדקתם בתצפית']]],
+ ['העמקה', 'מתחת לפני השטח', [['איך את/ה מסתדר/ת עם זה היום? יש לך ״טריקים״ משלך?','עקיפות ופתרונות מאולתרים הם זהב']]],
+ ['רגש וצורך', 'מה באמת חשוב', [['אם היה לך שרביט קסמים, מה היית משנה? ולמה דווקא את זה?','החלק החשוב הוא ה״למה״']]],
+ ['סגירה', 'משאירים דלת פתוחה', [['יש משהו שלא שאלתי ושחשוב לך שאדע?','']]]
 ];
 const k = (...a) => 'w3-'+a.join('-');
 
@@ -265,7 +250,7 @@ drawMine();
 let chal = store.get(k('chal'));
 const obs = $('#obs'); obs.value = store.get(k('obs'));
 document.querySelectorAll('[data-k]').forEach(el=>{el.value = store.get(el.dataset.k)});
-let picked = []; try{picked = JSON.parse(store.get(k('picked'))||'[]')}catch(e){}
+let picked = [0,1,2,3,4]; try{const sv=store.get(k('picked5'));if(sv)picked=JSON.parse(sv)}catch(e){}
 document.querySelectorAll('.q input').forEach(x=>{x.checked = picked.includes(+x.dataset.q)});
 
 const G = v => v.trim() ? '\u0001'+v.trim()+'\u0002' : '';
@@ -333,7 +318,7 @@ document.addEventListener('input',e=>{
   else if(t.dataset && t.dataset.m!==undefined){saveMine();render(1)}
 });
 document.addEventListener('change',e=>{
-  if(e.target.matches('.q input')){store.set(k('picked'),JSON.stringify([...document.querySelectorAll('.q input:checked')].map(x=>+x.dataset.q)));render(1)}
+  if(e.target.matches('.q input')){store.set(k('picked5'),JSON.stringify([...document.querySelectorAll('.q input:checked')].map(x=>+x.dataset.q)));render(1)}
 });
 $('#addq').addEventListener('click',()=>{saveMine();const v=mineList();v.push('');store.set(k('mine'),JSON.stringify(v));drawMine();const ins=document.querySelectorAll('#mine input');ins[ins.length-1].focus()});
 
