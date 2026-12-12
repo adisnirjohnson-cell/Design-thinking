@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>דף עבודה · מפגש 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE a warm, practical workshop sheet for student teams, read on a phone or laptop
+   IDEA three lenses on one problem: the people who suffer, are affected, and can change it
+   PICTURE three overlapping lens circles, one per group, each a link to its persona card
+   COLOUR purple #6E2FA3 leads, coral #C22D4B accent, lilac and sky cards on a pale ground
+   TYPE Assistant 800 titles, 400/600 text; LAYOUT one column: before, personas, interviews */
+:root{color-scheme:light dark;--bg:light-dark(#FAF7FC,#17101F);--ink:light-dark(#2A1840,#F1EAF8);--soft:light-dark(#584A6B,#C9BCD8);--pur:light-dark(#6E2FA3,#C29BEA);--purbg:light-dark(#6E2FA3,#4A2470);--cor:light-dark(#C22D4B,#FF8AA0);--lil:light-dark(#F0E7F8,#2A1E3A);--sky:light-dark(#E4F1F7,#16303A);--card:light-dark(#FFFFFF,#211830);--line:light-dark(#DCCFEA,#3A2D4D);--yel:light-dark(#FFEB94,#5A4A10);--grn:light-dark(#DFF0D4,#1F3A1A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Assistant,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:880px;margin:0 auto;padding:0 max(16px,4vw)}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding-top:clamp(18px,3vw,36px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:block;background:#fff;border-radius:14px;padding:6px 10px}
+.logo img{height:52px;width:auto;display:block}
+.back{color:var(--pur);font-weight:700;text-decoration:none}
+h1{font-weight:800;font-size:clamp(36px,6.5vw,54px);color:var(--pur);margin:22px 0 6px}
+.sub{font-size:clamp(18px,2.4vw,22px);margin:0;color:var(--soft)}
+.rule{display:inline-block;margin-top:14px;background:var(--purbg);color:#fff;border-radius:999px;padding:6px 16px;font-weight:700;font-size:15px}
+.path svg{display:block;width:100%;height:auto;margin-top:10px}
+.path a circle{transition:transform .2s;transform-box:fill-box;transform-origin:center}
+.path a:hover circle,.path a:focus-visible circle{transform:scale(1.04)}
+.stations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.stations a{display:block;text-align:center;color:var(--ink);text-decoration:none;font-weight:700;background:var(--lil);border-radius:12px;padding:10px;min-height:44px}
+.stations a small{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.stations a:focus-visible{outline:3px solid var(--cor);outline-offset:2px}
+</style>
+<header class="wrap">
+  <div class="top">
+    <span class="logo"><img src="logo.png" alt="Adi Snir Johnson · Organizational Development"></span>
+    <a class="back" href="index.html#session3">← חזרה לאתר הקורס</a>
+  </div>
+  <h1>דף עבודה · ספרינט בעיה טובה</h1>
+  <p class="sub">מ״מה ראיתי״ ל״מה השאלה ששווה לפתור״</p>
+  <span class="rule">קודם אתם, אחר כך ה־AI. ה־AI שואל ומאתגר, ולא מציע פתרונות.</span>
+  <div class="path">
+    <svg viewBox="0 0 1000 250" aria-hidden="true">
+      <g style="mix-blend-mode:multiply">
+        <a href="#g0"><circle cx="700" cy="125" r="118" fill="#6E2FA3" fill-opacity=".85"/></a>
+        <a href="#g1"><circle cx="500" cy="125" r="118" fill="#C22D4B" fill-opacity=".75"/></a>
+        <a href="#g2"><circle cx="300" cy="125" r="118" fill="#4FA3C0" fill-opacity=".75"/></a>
+      </g>
+      <g fill="#fff" font-family="Assistant,Arial" font-weight="800" font-size="34" text-anchor="middle" pointer-events="none">
+        <text x="740" y="136">סובלים</text><text x="500" y="136">מושפעים</text><text x="262" y="136">משפיעים</text>
+      </g>
+    </svg>
+  </div>
+  <nav class="stations" aria-label="משימות">
+    <a href="#t1">1 · פרסונה לכל קבוצה<small>משפיעים · מושפעים · סובלים</small></a>
+    <a href="#t2">2 · בודקים את הבעיה בשטח<small>שלב הראיונות · 2–3 ראיונות</small></a>
+  </nav>
+</header>
+
+<style>
+.card{background:var(--card);border-radius:22px;padding:clamp(18px,3.4vw,30px);margin:18px 0;border:1px solid var(--line)}
+.card>h2{color:var(--pur);font-weight:800;font-size:clamp(24px,3.4vw,32px);margin:0 0 8px}
+.prep{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+.prep div{background:var(--lil);border-radius:14px;padding:14px}
+.prep b{display:block;color:var(--pur);font-size:17px;line-height:1.25;margin-bottom:4px}
+.prep a{color:var(--pur);font-weight:600}
+label,.lbl{display:block;font-weight:700;margin:14px 0 6px}
+textarea,input[type=text]{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:9px 12px}
+textarea{min-height:90px;resize:vertical}
+textarea:focus,input[type=text]:focus{outline:none;border-color:var(--pur)}
+.chal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.chal button{font:inherit;font-weight:700;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chal button[aria-pressed=true]{background:var(--purbg);border-color:var(--purbg);color:#fff}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--cor);outline-offset:2px}
+.hint{font-size:14px;color:var(--soft);margin:6px 0 0}
+@media(max-width:600px){.prep{grid-template-columns:minmax(0,1fr)}.chal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<main class="wrap">
+<section class="card" aria-labelledby="prep-t">
+  <h2 id="prep-t">לפני שמתחילים</h2>
+  <div class="prep">
+    <div><b>צ׳אט אחד לכל צוות</b><a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>, <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a> או <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a>.</div>
+    <div><b>נשארים באותה שיחה</b>הפרומפט השני נשען על מה שנאמר בראשון.</div>
+    <div><b>עונים בקצרה</b>ו״עוד לא יודעים״ היא תשובה.</div>
+  </div>
+  <span class="lbl" id="chal-l">האתגר שלנו</span>
+  <div class="chal" role="group" aria-labelledby="chal-l">
+    <button type="button" data-c="אנרגיה" aria-pressed="false">אנרגיה</button>
+    <button type="button" data-c="פסולת" aria-pressed="false">פסולת</button>
+    <button type="button" data-c="טבע" aria-pressed="false">טבע</button>
+    <button type="button" data-c="תחבורה" aria-pressed="false">תחבורה</button>
+    <button type="button" data-c="מזון" aria-pressed="false">מזון</button>
+  </div>
+  <label for="obs">מה ראינו בתצפית (AEIO)</label>
+  <textarea id="obs" placeholder="פעילויות, סביבה, אינטראקציות, חפצים. עובדות, לא פרשנויות."></textarea>
+  <p class="hint">כל מה שכותבים בדף נשמר בדפדפן הזה ונכנס לפרומפטים לבד, בירוק.</p>
+</section>
+
+<style>
+.task{border-top:6px solid var(--purbg)}
+.tnum{display:inline-block;font-size:14px;font-weight:700;color:var(--cor);margin-bottom:2px}
+.lead{margin:4px 0 0;color:var(--soft)}
+.persona{border-radius:18px;padding:16px;margin-top:16px;background:var(--lil);border-inline-start:6px solid #6E2FA3}
+.persona.g1{background:light-dark(#FBE9EC,#3A1A22);border-color:#C22D4B}
+.persona.g2{background:var(--sky);border-color:#4FA3C0}
+.persona h3{font-size:22px;font-weight:800}
+.persona .who{margin:2px 0 8px;color:var(--soft);font-size:15px}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+.pgrid .full{grid-column:1/-1}
+.pgrid label{margin:4px 0 4px;font-size:15px}
+.pgrid textarea{min-height:64px}
+.persona input,.persona textarea{background:var(--card)}
+details{background:var(--sky);border-radius:14px;padding:0 14px;margin-top:12px}
+summary{cursor:pointer;font-weight:700;color:var(--pur);padding:12px 0;min-height:44px}
+.ex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-bottom:14px}
+.ex div{background:var(--card);border-radius:12px;padding:10px 12px;font-size:15px}
+.ex b{display:block;color:var(--cor)}
+.prompt{background:var(--lil);border-radius:14px;padding:16px;margin:14px 0 12px;white-space:pre-wrap;font-size:15.5px;line-height:1.65;border:1px solid var(--line)}
+.prompt mark{background:var(--grn);color:inherit;border-radius:4px;padding:0 3px}
+.prompt mark.up{background:var(--yel)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.tip{font-size:15px;color:var(--soft);flex:1 1 220px}
+.copy{font:inherit;cursor:pointer;background:var(--cor);color:#fff;border:0;border-radius:12px;font-weight:800;font-size:17px;padding:10px 22px;min-height:46px}
+.copy.done{background:#3F8A3A}
+.sbt{font-size:14px;font-weight:700;color:var(--cor);margin:18px 0 -6px}
+@media(max-width:600px){.pgrid,.ex{grid-template-columns:minmax(0,1fr)}.copy{width:100%}}
+</style>
+<section class="card task" id="t1" aria-labelledby="t1-t">
+  <span class="tnum">משימה 1</span>
+  <h2 id="t1-t">פרסונה לכל קבוצה</h2>
+  <p class="lead">חוזרים לתצפיות ולציר המשתמשים. לכל אחת משלוש הקבוצות בונים בן אדם אחד ספציפי, עם שם ופנים. מילה או שתיים בכל שדה. מה שלא ראיתם, מסמנים בסימן שאלה.</p>
+  <div id="personas"></div>
+  <details><summary>לדוגמה: גל הסטודנט ואתגר החניה</summary><div class="ex"><div><b>ראייה ושמיעה</b>פקחים מסתובבים בכל עבר ונותנים דוחות. תלונות של התושבים על העירייה שהיא פוגעת בתושבים.</div><div><b>אומרים ועושים</b>מחפשים להשפיע צדק ולטובה על החברה. דואגים לשכנים ולקהילה שלהם. ״אני לא סומך על המערכת. בואו נדאג לעצמנו!״</div><div><b>מרגישים</b>תסכול וחוסר אונים מול הדוחות. ״לא סופרים אותי! מחפשים איך להתעשר על חשבוני״</div><div><b>חושבים</b>מעניין מה עושים עם הכסף שאני משלם לארנונה ולדוחות החניה? האם העירייה מבינה שכל שקל שלי הוא קריטי בתקופת החיים הזו בחיי?</div></div></details>
+  <p class="sbt">הפרומפט מתמלא מהשדות למעלה</p>
+  <div class="prompt" id="p0"></div>
+  <div class="row"><span class="tip">מבחן ההיכרות: ״מכירים.ות את דנה?״ אם לא, חסר פרט אנושי אחד.</span><button class="copy" type="button" data-i="0">העתקת הפרומפט</button></div>
+</section>
+
+<style>
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.rules div{background:var(--sky);border-radius:14px;padding:12px 14px;font-size:15.5px}
+.rules b{display:block;color:var(--pur)}
+.stage{margin-top:18px}
+.stage h3{font-size:19px;color:var(--pur);font-weight:800;margin-bottom:6px}
+.stage h3 span{color:var(--soft);font-weight:600;font-size:15px}
+.q{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;cursor:pointer;font-weight:600;line-height:1.45;min-height:44px}
+.q input{width:20px;height:20px;accent-color:#6E2FA3;flex:none;margin-top:2px}
+.q em{display:block;font-style:normal;font-weight:400;color:var(--soft);font-size:14px}
+.q:has(input:checked){background:var(--lil);border-color:var(--pur)}
+.mine{display:flex;gap:8px;margin-top:10px}
+.mine input{flex:1}
+.add{font:inherit;font-weight:700;color:var(--pur);background:transparent;border:2px dashed var(--line);border-radius:12px;padding:8px 16px;min-height:44px;cursor:pointer}
+.debrief{background:var(--purbg);color:#fff;border-radius:16px;padding:16px 18px;margin-top:18px}
+.debrief b{color:#F7CFD8}
+.debrief ul{margin:6px 0 0;padding-inline-start:20px}
+@media(max-width:600px){.rules{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="card task" id="t2" aria-labelledby="t2-t">
+  <span class="tnum">משימה 2</span>
+  <h2 id="t2-t">בודקים את הבעיה בשטח: שלב הראיונות</h2>
+  <p class="lead">2–3 ראיונות קצרים, רצוי לפחות אחד מכל קבוצה. המטרה היא לא לאשר את מה שאנחנו כבר חושבים, אלא לגלות מה אנחנו עוד לא יודעים.</p>
+  <div class="rules">
+    <div><b>שואלים על מה שקרה, לא על מה שיקרה</b>״ספר/י לי על הפעם האחרונה ש…״ ולא ״האם היית…״.</div>
+    <div><b>שאלות פתוחות בלבד</b>איך, מה, ספר/י לי. כמעט אף פעם לא ״האם״.</div>
+    <div><b>לא מציגים רעיון או פתרון</b>ברגע שמציעים, המרואיין מתחיל לרצות אותנו.</div>
+    <div><b>שקט הוא חבר</b>מחכים שלוש שניות לפני השאלה הבאה. הדברים החשובים מגיעים אחרי השקט.</div>
+    <div><b>מקשיבים ברמה 3–4</b>להקשיב כדי להבין, לא כדי לענות. כמו בתרגיל ההקשבה.</div>
+    <div><b>שניים בראיון</b>אחד שואל, אחד כותב ציטוטים מדויקים ושם לב לשפת גוף ולסתירות.</div>
+  </div>
+  <p class="sbt">בוחרים שאלות למדריך הראיון שלכם</p>
+  <div id="bank"></div>
+  <div class="stage"><h3>שאלות משלנו</h3><div id="mine"></div><button class="add" type="button" id="addq">+ עוד שאלה</button></div>
+  <p class="sbt">הפרומפט מתמלא מהפרסונות ומהשאלות שבחרתם</p>
+  <div class="prompt" id="p1"></div>
+  <div class="row"><span class="tip">אפשר גם להעתיק רק את מדריך הראיון ולהדפיס או לשמור בנייד.</span><button class="copy" type="button" data-i="guide" style="background:var(--purbg)">העתקת מדריך הראיון</button><button class="copy" type="button" data-i="1">העתקת הפרומפט</button></div>
+  <div class="debrief"><b>אחרי כל ראיון, 5 דקות בצוות:</b><ul><li>ציטוט אחד שנשאר לנו בראש</li><li>דבר אחד שהפתיע אותנו</li><li>צורך אחד שעלה, מתוך בנק הצרכים</li><li>מה זה משנה בפרסונה שבנינו?</li></ul></div>
+</section>
+
+<style>
+.end{background:var(--purbg);color:#fff;border-radius:22px;padding:clamp(22px,4vw,40px);margin:18px 0 28px;text-align:center}
+.end small{display:block;color:#F7CFD8;font-weight:700;font-size:15px;margin-bottom:6px}
+.end h2{font-size:clamp(26px,4.4vw,38px);font-weight:800;margin-bottom:8px}
+.end p{margin:0;color:#EADCF6}
+.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,30px);opacity:0;background:#2A1840;color:#fff;border-radius:999px;padding:10px 22px;font-weight:700;transition:.25s;pointer-events:none;z-index:5}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<section class="end">
+  <small>עד המפגש הבא</small>
+  <h2>בודקים את הבעיה בשטח</h2>
+  <p>שלב הראיונות! 2-3</p>
+  <p style="margin-top:14px;font-size:14px">עדי שניר ג׳ונסון · ייעוץ ופיתוח ארגוני</p>
+</section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {get(k){try{return localStorage.getItem(k)||''}catch(e){return ''}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+const GROUPS = [
+ {n:'הסובלים', d:'מי שחווים את הבעיה ישירות, כל יום.'},
+ {n:'המושפעים', d:'מי שהבעיה נוגעת בהם בעקיפין.'},
+ {n:'המשפיעים', d:'מי שיכולים לשנות: מקבלי החלטות, מנהלים, נותני שירות.'}
+];
+const FIELDS = [
+ ['grp','איזו קבוצה? (ספציפית)','text','full'],
+ ['name','שם','text'],['age','גיל','text'],
+ ['role','תפקיד','text'],['from','מאיפה מגיע/ה','text'],
+ ['line','משפט שחוזר על עצמו','text','full'],
+ ['does','עושה (פעולות)','area'],['says','אומר/ת (מילים, משפטים)','area'],
+ ['pain','מתסכל','area'],['cares','חשוב לו/ה','area']
+];
+const QS = [
+ ['פתיחה', 'בונים אמון', [
+  ['ספר/י לי קצת על עצמך ועל היום שלך כאן.',''],
+  ['איך נראה אצלך יום רגיל, מהרגע שאת/ה מגיע/ה?','']]],
+ ['הסיפור', 'מבקשים מקרה אחד ספציפי', [
+  ['ספר/י לי על הפעם האחרונה ש… מה קרה, צעד אחר צעד?','משלימים את המצב שבדקתם בתצפית'],
+  ['תוכל/י להראות לי איך את/ה עושה את זה?','צופים, לא רק שואלים'],
+  ['מה קרה רגע לפני? ומה קרה מיד אחרי?','']]],
+ ['העמקה', 'מתחת לפני השטח', [
+  ['למה זה היה ככה? ולמה זה חשוב לך?','שואלים ״למה?״ שוב ושוב, בתוך השיחה'],
+  ['מה הכי מתסכל בזה? ומה דווקא קל?',''],
+  ['איך את/ה מסתדר/ת עם זה היום? יש לך ״טריקים״ משלך?','עקיפות ופתרונות מאולתרים הם זהב'],
+  ['ספר/י לי על פעם אחת שזה עבד ממש טוב.','']]],
+ ['רגש וצורך', 'מה באמת חשוב', [
+  ['איך הרגשת באותו רגע?',''],
+  ['מה היה גורם לך להרגיש אחרת?',''],
+  ['אם היה לך שרביט קסמים, מה היית משנה? ולמה דווקא את זה?','החלק החשוב הוא ה״למה״'],
+  ['מי עוד מושפע מזה? מה הם היו אומרים?','']]],
+ ['סגירה', 'משאירים דלת פתוחה', [
+  ['יש משהו שלא שאלתי ושחשוב לך שאדע?',''],
+  ['עם מי עוד כדאי לנו לדבר?','']]]
+];
+const k = (...a) => 'w3-'+a.join('-');
+
+$('#personas').innerHTML = GROUPS.map((g,gi)=>`
+<div class="persona g${gi}" id="g${gi}">
+  <h3>${g.n}</h3><p class="who">${g.d}</p>
+  <div class="pgrid">${FIELDS.map(([f,l,t,c])=>`<div class="${c||''}"><label for="${k(gi,f)}">${l}</label>${t==='area'?`<textarea id="${k(gi,f)}" data-k="${k(gi,f)}"></textarea>`:`<input type="text" id="${k(gi,f)}" data-k="${k(gi,f)}">`}</div>`).join('')}</div>
+</div>`).join('');
+
+let qi = 0;
+$('#bank').innerHTML = QS.map(([t,sub,qs])=>`<div class="stage"><h3>${t} <span>· ${sub}</span></h3>${qs.map(([q,e])=>`<label class="q"><input type="checkbox" data-q="${qi++}"><span>${q}${e?`<em>${e}</em>`:''}</span></label>`).join('')}</div>`).join('');
+const ALLQ = QS.flatMap(([,,qs])=>qs.map(x=>x[0]));
+
+function mineList(){let v=[];try{v=JSON.parse(store.get(k('mine'))||'[]')}catch(e){}if(!v.length)v=[''];return v}
+function drawMine(){$('#mine').innerHTML = mineList().map((v,i)=>`<div class="mine"><input type="text" data-m="${i}" aria-label="שאלה משלנו ${i+1}" placeholder="שאלה פתוחה משלכם" value="${esc(v)}"></div>`).join('')}
+function saveMine(){store.set(k('mine'), JSON.stringify([...document.querySelectorAll('#mine input')].map(x=>x.value)))}
+drawMine();
+
+let chal = store.get(k('chal'));
+const obs = $('#obs'); obs.value = store.get(k('obs'));
+document.querySelectorAll('[data-k]').forEach(el=>{el.value = store.get(el.dataset.k)});
+let picked = []; try{picked = JSON.parse(store.get(k('picked'))||'[]')}catch(e){}
+document.querySelectorAll('.q input').forEach(x=>{x.checked = picked.includes(+x.dataset.q)});
+
+const G = v => v.trim() ? '\u0001'+v.trim()+'\u0002' : '';
+const U = ph => '\u0003'+ph+'\u0004';
+const val = (gi,f) => store.get(k(gi,f)).trim();
+function personaText(gi, short){
+  const v = f => val(gi,f) || '?';
+  const has = FIELDS.some(([f])=>val(gi,f));
+  if(!has) return `${GROUPS[gi].n}: ${U('ממלאים בכרטיס '+GROUPS[gi].n+' למעלה')}`;
+  if(short) return `${GROUPS[gi].n} (${v('grp')}): ${v('name')}, ${v('role')}. ${G('״'+v('line')+'״')}`;
+  return `${GROUPS[gi].n} (${G(v('grp'))}): ${G(v('name'))}, גיל ${G(v('age'))}, ${G(v('role'))}, מגיע/ה מ${G(v('from'))}. משפט שחוזר על עצמו: ${G(v('line'))}
+עושה: ${G(v('does'))}
+אומר/ת: ${G(v('says'))}
+מתסכל: ${G(v('pain'))}
+חשוב לו/ה: ${G(v('cares'))}`;
+}
+function chosen(){
+  const q = [...document.querySelectorAll('.q input:checked')].map(x=>ALLQ[+x.dataset.q]);
+  const m = mineList().map(s=>s.trim()).filter(Boolean);
+  return q.concat(m);
+}
+function text(i){
+  const ch = chal ? G(chal) : U('בוחרים אתגר למעלה');
+  const ob = obs.value.trim() ? G(obs.value) : U('כותבים למעלה מה ראיתם');
+  if(i===0) return `את/ה שותף/ה לחשיבה בתהליך Design Thinking. אנחנו צוות סטודנטים בטכניון שעובד על אתגר ${ch} עם המרכז לקיימות. אלה הרשימות שלנו מהתצפית: ${ob}
+אל תציע/י פתרונות בשום שלב.
+בנינו פרסונה לכל אחת משלוש הקבוצות בציר המשתמשים:
+${[0,1,2].map(g=>personaText(g)).join('\n\n')}
+
+1. לכל פרסונה, שאל/י אותנו שאלה אחת בכל פעם שתהפוך אותה ליותר אנושית וספציפית, וחכה/י לתשובה. מה שלא ראינו בתצפית סמן/י בסימן שאלה.
+2. מנקודת המבט של כל פרסונה: מה הבעיה? נסח/י משפט אחד לכל קבוצה, והצג/י את שלושתם זה לצד זה.
+3. ענה/עני בכנות על כל פרסונה: 'האם אני מרגיש/ה שאני מכיר/ה אותה?' אם לא, איזה פרט אנושי אחד חסר.`;
+  const qs = chosen();
+  const ql = qs.length ? G(qs.map((q,n)=>(n+1)+'. '+q).join('\n')) : U('בוחרים שאלות מהבנק למעלה');
+  return `אנחנו מתכוננים ל-2–3 ראיונות קצרים בשטח, כדי לבדוק את הבעיה שזיהינו באתגר ${ch}.
+אלה הפרסונות שלנו:
+${[0,1,2].map(g=>personaText(g,true)).join('\n')}
+אלה השאלות שבחרנו למדריך הראיון:
+${ql}
+1. לכל פרסונה, בנה/י מדריך ראיון של 6–8 שאלות פתוחות, מותאם לעולם שלה. השתמש/י בשאלות שלנו כבסיס.
+2. סמן/י כל שאלה סגורה (כן/לא), מובילה או שמציעה פתרון, ונסח/י אותה מחדש כשאלה פתוחה.
+3. לכל פרסונה, הצע/י שאלת פתיחה אחת בסגנון 'ספר/י לי על הפעם האחרונה ש…'.
+4. תן/י 3 טיפים לשאלות המשך כשהתשובה קצרה מדי.
+אל תציע/י פתרונות, ואל תכניס/י רעיונות שלנו לתוך השאלות.`;
+}
+function render(i){
+  $('#p'+i).innerHTML = esc(text(i)).replace(/\u0001([\s\S]*?)\u0002/g,'<mark>$1</mark>').replace(/\u0003([\s\S]*?)\u0004/g,'<mark class="up">[$1]</mark>');
+}
+const plain = t => t.replace(/[\u0001\u0002]/g,'').replace(/\u0003([\s\S]*?)\u0004/g,'[$1]');
+function guide(){
+  const qs = chosen();
+  return 'מדריך הראיון שלנו\n' + (qs.length ? qs.map((q,n)=>(n+1)+'. '+q).join('\n') : 'עוד לא בחרנו שאלות.') + '\n\nאחרי הראיון: ציטוט אחד · הפתעה אחת · צורך אחד · מה זה משנה בפרסונה?';
+}
+const all = () => {render(0);render(1)};
+all();
+
+document.querySelectorAll('.chal button').forEach(b=>{
+  b.setAttribute('aria-pressed', String(b.dataset.c===chal));
+  b.addEventListener('click',()=>{chal=b.dataset.c;store.set(k('chal'),chal);document.querySelectorAll('.chal button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));all()});
+});
+obs.addEventListener('input',()=>{store.set(k('obs'),obs.value);all()});
+document.addEventListener('input',e=>{
+  const t = e.target;
+  if(t.dataset && t.dataset.k){store.set(t.dataset.k,t.value);all()}
+  else if(t.dataset && t.dataset.m!==undefined){saveMine();render(1)}
+});
+document.addEventListener('change',e=>{
+  if(e.target.matches('.q input')){store.set(k('picked'),JSON.stringify([...document.querySelectorAll('.q input:checked')].map(x=>+x.dataset.q)));render(1)}
+});
+$('#addq').addEventListener('click',()=>{saveMine();const v=mineList();v.push('');store.set(k('mine'),JSON.stringify(v));drawMine();const ins=document.querySelectorAll('#mine input');ins[ins.length-1].focus()});
+
+const toast = $('#toast'); let tt;
+function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1800)}
+function fallback(t){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+  const t = b.dataset.i==='guide' ? guide() : plain(text(+b.dataset.i));
+  let ok=false; try{await navigator.clipboard.writeText(t);ok=true}catch(e){ok=fallback(t)}
+  const orig=b.textContent;
+  if(ok){b.classList.add('done');b.textContent='הועתק ✓';say(b.dataset.i==='guide'?'מדריך הראיון הועתק':'הועתק. עכשיו מדביקים בצ׳אט');setTimeout(()=>{b.classList.remove('done');b.textContent=orig},2200)}
+  else say('ההעתקה לא הצליחה. נסו שוב');
+}));
+}
+</script>
+</body>
+</html>
