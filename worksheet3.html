@@ -175,7 +175,7 @@ summary{cursor:pointer;font-weight:700;color:var(--pur);padding:12px 0;min-heigh
   <p class="sbt">הפרומפט מתמלא לבד</p>
   <div class="prompt" id="p1"></div>
   <div class="row"><button class="copy" type="button" data-i="guide" style="background:var(--purbg)">העתקת השאלות</button><button class="copy" type="button" data-i="1">העתקת הפרומפט</button></div>
-  <div class="debrief"><b>אחרי כל ראיון:</b> ציטוט · הפתעה · צורך (מתוך <a href="s3/needs-bank.jpg" target="_blank" rel="noopener">בנק הצרכים</a>)</div>
+  <div class="debrief"><b>אחרי כל ראיון:</b> איזה צורך משמעותי עלה מהראיון? (<a href="s3/needs-bank.jpg" target="_blank" rel="noopener">בנק הצרכים</a>) · מה הפתיע אותי?</div>
 </section>
 
 <style>
@@ -285,7 +285,7 @@ function render(i){
 const plain = t => t.replace(/[\u0001\u0002]/g,'').replace(/\u0003([\s\S]*?)\u0004/g,'[$1]');
 function guide(){
   const qs = chosen();
-  return (qs.length ? qs.map((q,n)=>(n+1)+'. '+q).join('\n') : 'עוד לא בחרנו שאלות.') + '\n\nאחרי הראיון: ציטוט · הפתעה · צורך';
+  return (qs.length ? qs.map((q,n)=>(n+1)+'. '+q).join('\n') : 'עוד לא בחרנו שאלות.') + '\n\nאחרי הראיון: איזה צורך משמעותי עלה מהראיון? מה הפתיע אותי?';
 }
 const all = () => {render(0);render(1)};
 all();
