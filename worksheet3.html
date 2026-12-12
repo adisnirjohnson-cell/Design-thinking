@@ -80,12 +80,12 @@ label,.lbl{display:block;font-weight:700;margin:14px 0 6px}
 textarea,input[type=text]{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:9px 12px}
 textarea{min-height:90px;resize:vertical}
 textarea:focus,input[type=text]:focus{outline:none;border-color:var(--pur)}
-.chal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.chal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .chal button{font:inherit;font-weight:700;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .chal button[aria-pressed=true]{background:var(--purbg);border-color:var(--purbg);color:#fff}
 button:focus-visible,summary:focus-visible{outline:3px solid var(--cor);outline-offset:2px}
 .hint{font-size:14px;color:var(--soft);margin:6px 0 0}
-@media(max-width:600px){.prep{grid-template-columns:minmax(0,1fr)}.chal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.prep{grid-template-columns:minmax(0,1fr)}.chal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <main class="wrap">
 <section class="card" aria-labelledby="prep-t">
@@ -97,7 +97,6 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--cor);outline-
     <button type="button" data-c="פסולת" aria-pressed="false">פסולת</button>
     <button type="button" data-c="טבע" aria-pressed="false">טבע</button>
     <button type="button" data-c="תחבורה" aria-pressed="false">תחבורה</button>
-    <button type="button" data-c="מזון" aria-pressed="false">מזון</button>
   </div>
   <label for="obs">מה ראינו בתצפית (AEIO)</label>
   <textarea id="obs" placeholder="עובדות, לא פרשנויות."></textarea>
@@ -239,7 +238,7 @@ function drawMine(){$('#mine').innerHTML = mineList().map((v,i)=>`<div class="mi
 function saveMine(){store.set(k('mine'), JSON.stringify([...document.querySelectorAll('#mine input')].map(x=>x.value)))}
 drawMine();
 
-let chal = store.get(k('chal'));
+let chal = store.get(k('chal')); if(chal==='מזון') chal='';
 const obs = $('#obs'); obs.value = store.get(k('obs'));
 document.querySelectorAll('[data-k]').forEach(el=>{el.value = store.get(el.dataset.k)});
 let picked = [0,1,2,3,4]; try{const sv=store.get(k('picked5'));if(sv)picked=JSON.parse(sv)}catch(e){}
